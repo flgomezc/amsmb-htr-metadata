@@ -17,3 +17,6 @@ __pycache__/
 CLAUDE.md
 CLAUDE.local.md
 .claude/
+
+# Data: the full dataset downloaded from BSC Dataverse. Only data/sample/ is tracked.
+data/full/
