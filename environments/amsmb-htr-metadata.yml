@@ -5,3 +5,6 @@ channels:
 dependencies:
   - python=3.12
   - poppler
+  - pip
+  - pip:
+      - croissant-baker==0.9.0
