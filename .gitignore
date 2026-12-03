@@ -20,3 +20,12 @@ CLAUDE.local.md
 
 # Data: the full dataset downloaded from BSC Dataverse. Only data/sample/ is tracked.
 data/full/
+
+# Croissant Baker V2 input: everything except the W3C annotation files is a copy of data/sample/.
+data/sample_with_json/*
+!data/sample_with_json/data/
+data/sample_with_json/data/*/*
+!data/sample_with_json/data/*/*.json
+
+# Third-party papers: link to them instead of committing them.
+docs/croissant_docs/
