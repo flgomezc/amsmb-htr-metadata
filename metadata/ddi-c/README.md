@@ -1,0 +1,126 @@
+# DDI-Codebook (DDI-C)
+
+This folder holds the work on the dataset's DDI-Codebook 2.6 metadata.
+
+## Starting point
+
+We start from the DDI-Codebook XML that Dataverse exports for the dataset, `20261203_dataverse-export_original_ddi-codebook_v2_5.xml`. We keep it exactly as downloaded, so it stays on a single line, which is how Dataverse writes it. In that export:
+
+- **`metadata.tab` is the only data file.** Dataverse ingests it as a tabular file, so it gets a `fileDscr`, and its columns are described as `var` elements in `dataDscr`.
+- **Everything else is "Other Material".** The page images (`.jpg`), the PageXML transcriptions (`.xml`), and `Datasheet.pdf` are each listed as an `otherMat` element.
+
+The PI considers the images and transcriptions to be the data itself, and `metadata.tab` to be metadata about them. The export reverses this, so this experiment tests whether DDI-C can describe the dataset the other way round.
+
+The export is **DDI-Codebook 2.5** (`xmlns="ddi:codebook:2_5"`, `version="2.5"`), not 2.6. The plan relies on elements added in 2.6, such as `fileDerivation` and `typeOfOtherMaterial`. So the edited versions must move to the 2.6 namespace (`ddi:codebook:2_6`) and validate against the 2.6 schema. Note which parts of the 2.5 export need changes, if any, to validate against 2.6.
+
+## Model
+
+The XML Schema for DDI-Codebook 2.6 (publication version, 2026-04-15, namespace `ddi:codebook:2_6`):
+
+<https://ddialliance.org/hubfs/Specification/DDI-Codebook/2.6/XMLSchema/codebook.xsd>
+
+The schema is licensed under CC BY 4.0 by the DDI Alliance. Element documentation is embedded in the XSD as `xs:documentation`. The notes below come from reading it.
+
+The top level of a codebook is:
+
+```text
+codeBook
+├── docDscr      0..n   describes this metadata document
+├── stdyDscr     1..n   describes the study (the dataset)
+├── fileDscr     0..n   describes data files
+├── dataDscr     0..n   describes variables (var, varGrp)
+└── otherMat     0..n   other study-related materials
+```
+
+## Plan
+
+### 1. Add semantics to the `metadata.tab` variables
+
+Annotate each `var` from `metadata.tab` with a concept from a controlled vocabulary or thesaurus.
+
+- **Element:** `var/concept` (0..n). The text is the term's label, and the vocabulary goes in attributes:
+  - `vocab`: the vocabulary's name
+  - `vocabURI`: the vocabulary's URI
+  - `vocabInstanceURI`: the term's URI
+  - `vocabInstanceCodeTerm`: the term's code
+  - `xml:lang`: the label's language
+
+  The element can repeat, so one concept can have labels in several languages.
+- **Groups:** `varGrp` also has `concept`, so a group of variables can be typed too, for example all the archival identifiers.
+- **Columns to cover:** `reference`, `split`, `date`, `archive`, `signature`, `scrivener/notary`, `type`, `material`, `folder`.
+- **To decide:** which vocabularies to use. Candidates include the Getty Art & Architecture Thesaurus (AAT) for document types, materials, and roles such as notary or scrivener, and Wikidata or the UNESCO Thesaurus as general fallbacks.
+
+Example:
+
+```xml
+<var ID="V_material" name="material">
+  <labl>material</labl>
+  <concept vocab="Getty AAT"
+           vocabURI="http://vocab.getty.edu/aat/"
+           vocabInstanceURI="http://vocab.getty.edu/aat/..."
+           xml:lang="en">parchment</concept>
+</var>
+```
+
+### 2. Add a file description for the JPEG and XML files
+
+Describe the images and transcriptions as data files, each with its own `fileDscr/fileTxt`.
+
+- **MIME type:** `fileTxt/@mimeType`, for example `image/jpeg` and `application/xml`.
+- **File format:** `fileTxt/format` takes a controlled vocabulary, and the XSD's own example uses the EU Vocabularies file-type authority (`http://publications.europa.eu/resource/authority/file-type`). For the XML files, a format entry can also name the PageXML 2019-07-15 schema.
+- **File type and character set:** use `fileTxt/fileType/@charset`, for example `UTF-8` for the XML files.
+- **Language:** `fileTxt` has no language element of its own. The `language` element is only allowed in `prodStmt`, so the path is `fileTxt/fileCitation/prodStmt/language`, with `typeOfLanguageCode="RFC5646"` and a `languageCode`. `xml:lang` would not work here, because it gives the language of the metadata text, not of the file.
+  - The transcriptions are Medieval Latin, with some Medieval Catalan. RFC 5646 has `la` and `ca`, but no code for the medieval varieties, so the element text should say "Medieval Latin" and "Medieval Catalan".
+- **Content:** `fileTxt/fileCont` gives a free-text description of the file's contents.
+- **Checksums:** `fileTxt/dataFingerprint` could carry the checksums that Dataverse already computes.
+- **To decide:** whether to use one `fileDscr` per file or one per kind of file. Per file is closer to Dataverse's model, but it repeats a lot across 100 documents.
+
+### 3. Add `fileDerivation`: the transcriptions derive from the images
+
+`fileDerivation` is a child of `fileDscr` (0..1).
+
+- **Source:** `@sourceFiles` (IDREFS, required) lists the `ID`s of the source `fileTxt` elements, so the image's `fileTxt` needs an `ID`.
+- **Process:** `fileCommand/drvdesc` describes the derivation, and `fileCommand/drvcmd` records the command that ran it. Here the derivation is HTR transcription in eScriptorium followed by a PageXML export, not a command.
+- **Mismatch:** the schema's example is about statistical processing, such as dropping variables with SPSS or SDTL. Using `fileDerivation` for image-to-transcription derivation stretches its intended use, so record how well it fits.
+- **Dependency:** task 2 has to come first, because the images must be in `fileDscr`. An `otherMat` element can't be the target of `sourceFiles`.
+
+Example:
+
+```xml
+<fileDscr ID="F_AMSMB_1-1-17_jpg">
+  <fileTxt ID="FT_AMSMB_1-1-17_jpg" mimeType="image/jpeg">
+    <fileName>AMSMB_1-1-17.jpg</fileName>
+  </fileTxt>
+</fileDscr>
+<fileDscr ID="F_AMSMB_1-1-17_xml">
+  <fileTxt mimeType="application/xml">
+    <fileName>AMSMB_1-1-17.xml</fileName>
+  </fileTxt>
+  <fileDerivation sourceFiles="FT_AMSMB_1-1-17_jpg">
+    <fileCommand>
+      <drvdesc>Transcription of the page image in eScriptorium, exported as PageXML (2019-07-15).</drvdesc>
+    </fileCommand>
+  </fileDerivation>
+</fileDscr>
+```
+
+### 4. Explore placing `metadata.tab` as Other Material with a `table`
+
+Move `metadata.tab` from `fileDscr` to `otherMat`, and embed its contents as a `table`.
+
+- **`otherMat`:** allows `typeOfOtherMaterial` (controlled vocabulary, which replaces the deprecated `@type`), `labl`, `txt`, `notes`, `table`, `citation`, and nested `otherMat`. It also has `@level` (required) and `@URI`.
+- **`table`:** follows the CALS table model, `table/titl` and `table/tgroup[@cols]/{colspec, thead, tbody}`, so the 100 rows could be embedded directly.
+- **Open question:** the `var` elements point to their file through `var/@files` and `var/location/@fileid`, and both are IDREFs to `fileTxt`. If `metadata.tab` stops being a `fileDscr`, the variables lose that anchor, and we lose the semantics added in task 1. Possible answers to compare:
+  1. Keep a `fileDscr` for `metadata.tab` for the variables, and also describe it in `otherMat` for its role.
+  2. Describe the table only in `otherMat/table` and drop the `var` elements. This is simple, but it loses the semantics.
+  3. Keep the variables, but re-anchor them, for example to the PageXML files' `fileTxt`, since the columns describe those documents.
+
+## Validation
+
+Validate each output against the 2.6 XSD. The XSD imports `xml.xsd`, `ddi-xhtml11.xsd`, and `dcterms.xsd` from the same directory, so download those alongside it.
+
+## Files
+
+- `README.md`: this plan.
+- `20261203_dataverse-export_original_ddi-codebook_v2_5.xml`: the original DDI-Codebook 2.5 export from BSC Dataverse, downloaded on 2026-12-03. Don't edit it.
+- Edited versions, added as the tasks progress. Name them after the original, with the task and the target version, for example `20261203_task1-concepts_ddi-codebook_v2_6.xml`.
