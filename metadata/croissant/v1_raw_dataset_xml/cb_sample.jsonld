@@ -1,0 +1,435 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "rai": "http://mlcommons.org/croissant/RAI/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "equivalentProperty": "cr:equivalentProperty",
+    "examples": {
+      "@id": "cr:examples",
+      "@type": "@json"
+    },
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "samplingRate": "cr:samplingRate",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "name": "amsmb-sample-test",
+  "description": "Dataset containing 4 files (application/json, image/jpeg, text/csv) with automatically inferred types and structure",
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "citeAs": "Test. amsmb-sample-test [Data set].",
+  "creator": {
+    "@type": "sc:Person",
+    "name": "Test"
+  },
+  "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "version": "1.0.0",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "file_0",
+      "name": "metadata.csv",
+      "contentSize": "8067",
+      "contentUrl": "metadata.csv",
+      "encodingFormat": "text/csv",
+      "sha256": "8de3a2e0a30841adf96445a3d5bb8a77100ea40de52960b68b874f78468c53e9"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "file_1",
+      "name": "amsmb_metadata_with_summaries.json",
+      "contentSize": "1086",
+      "contentUrl": "amsmb_metadata_with_summaries.json",
+      "encodingFormat": "application/json",
+      "sha256": "122493c6704da7b47009499f3950aa723fc5211e5fb8f7a1dddea0698fa06cc1"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "file_2",
+      "name": "AMSMB_1-1-17.jpg",
+      "contentSize": "1980503",
+      "contentUrl": "data/train/AMSMB_1-1-17.jpg",
+      "encodingFormat": "image/jpeg",
+      "sha256": "8755490c1982566b5bd8fc971882056d0a13ce0567d68c38025741e68c666475"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "file_3",
+      "name": "AMSMB_1-3-100.jpg",
+      "contentSize": "906907",
+      "contentUrl": "data/test/AMSMB_1-3-100.jpg",
+      "encodingFormat": "image/jpeg",
+      "sha256": "b759798ebb814413090d6e13590efa1811126a9659e80b30a6d69f8289ec31ff"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "image-files",
+      "name": "Image files",
+      "description": "2 image files (JPEG (2))",
+      "encodingFormat": "image/jpeg",
+      "includes": [
+        "**/*.jpg",
+        "*.jpg"
+      ]
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "@id": "metadata",
+      "name": "metadata",
+      "description": "Records from metadata.csv",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "metadata/reference",
+          "name": "reference",
+          "description": "Column 'reference' from metadata.csv",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file_0"
+            },
+            "extract": {
+              "column": "reference"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "metadata/split",
+          "name": "split",
+          "description": "Column 'split' from metadata.csv",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file_0"
+            },
+            "extract": {
+              "column": "split"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "metadata/date",
+          "name": "date",
+          "description": "Column 'date' from metadata.csv",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileObject": {
+              "@id": "file_0"
+            },
+            "extract": {
+              "column": "date"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "metadata/archive",
+          "name": "archive",
+          "description": "Column 'archive' from metadata.csv",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file_0"
+            },
+            "extract": {
+              "column": "archive"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "metadata/signature",
+          "name": "signature",
+          "description": "Column 'signature' from metadata.csv",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file_0"
+            },
+            "extract": {
+              "column": "signature"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "metadata/scrivener_notary",
+          "name": "scrivener/notary",
+          "description": "Column 'scrivener/notary' from metadata.csv",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file_0"
+            },
+            "extract": {
+              "column": "scrivener/notary"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "metadata/type",
+          "name": "type",
+          "description": "Column 'type' from metadata.csv",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file_0"
+            },
+            "extract": {
+              "column": "type"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "metadata/material",
+          "name": "material",
+          "description": "Column 'material' from metadata.csv",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file_0"
+            },
+            "extract": {
+              "column": "material"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "metadata/folder",
+          "name": "folder",
+          "description": "Column 'folder' from metadata.csv",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file_0"
+            },
+            "extract": {
+              "column": "folder"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "amsmb_metadata_with_summaries",
+      "name": "amsmb_metadata_with_summaries",
+      "description": "Records from amsmb_metadata_with_summaries.json (2 rows)",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "amsmb_metadata_with_summaries/archive",
+          "name": "archive",
+          "description": "Column 'archive'",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file_1"
+            },
+            "extract": {
+              "column": "archive"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "amsmb_metadata_with_summaries/date",
+          "name": "date",
+          "description": "Column 'date'",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileObject": {
+              "@id": "file_1"
+            },
+            "extract": {
+              "column": "date"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "amsmb_metadata_with_summaries/folder",
+          "name": "folder",
+          "description": "Column 'folder'",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file_1"
+            },
+            "extract": {
+              "column": "folder"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "amsmb_metadata_with_summaries/hand",
+          "name": "hand",
+          "description": "Column 'hand'",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file_1"
+            },
+            "extract": {
+              "column": "hand"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "amsmb_metadata_with_summaries/material",
+          "name": "material",
+          "description": "Column 'material'",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file_1"
+            },
+            "extract": {
+              "column": "material"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "amsmb_metadata_with_summaries/reference",
+          "name": "reference",
+          "description": "Column 'reference'",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file_1"
+            },
+            "extract": {
+              "column": "reference"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "amsmb_metadata_with_summaries/signature",
+          "name": "signature",
+          "description": "Column 'signature'",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file_1"
+            },
+            "extract": {
+              "column": "signature"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "amsmb_metadata_with_summaries/split",
+          "name": "split",
+          "description": "Column 'split'",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file_1"
+            },
+            "extract": {
+              "column": "split"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "amsmb_metadata_with_summaries/summary",
+          "name": "summary",
+          "description": "Column 'summary'",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file_1"
+            },
+            "extract": {
+              "column": "summary"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "amsmb_metadata_with_summaries/type",
+          "name": "type",
+          "description": "Column 'type'",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file_1"
+            },
+            "extract": {
+              "column": "type"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "images",
+      "name": "images",
+      "description": "2 images (3042-3611x1517-2838): JPEG (2)",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "images/image_content",
+          "name": "image",
+          "description": "Image content (2 files, JPEG (2))",
+          "dataType": "sc:ImageObject",
+          "source": {
+            "fileSet": {
+              "@id": "image-files"
+            },
+            "extract": {
+              "fileProperty": "content"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

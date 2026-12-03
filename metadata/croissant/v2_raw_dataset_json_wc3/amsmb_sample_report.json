@@ -1,0 +1,47 @@
+{
+  "total": 8,
+  "described": 7,
+  "linked": 0,
+  "referenced": 0,
+  "undescribed": 1,
+  "by_reason": {
+    "no_handler": 1
+  },
+  "by_diagnostic": {},
+  "files": [
+    {
+      "path": "metadata.csv",
+      "outcome": "described"
+    },
+    {
+      "path": "Datasheet.pdf",
+      "outcome": "unclaimed",
+      "reason": "no_handler",
+      "detail": "no handler for file type"
+    },
+    {
+      "path": "data/train/AMSMB_1-1-17.json",
+      "outcome": "described"
+    },
+    {
+      "path": "data/train/AMSMB_1-1-17.jpg",
+      "outcome": "described"
+    },
+    {
+      "path": "data/test/AMSMB_1-3-100.json",
+      "outcome": "described"
+    },
+    {
+      "path": "data/test/AMSMB_1-3-100.jpg",
+      "outcome": "described"
+    },
+    {
+      "path": "data/validation/AMSMB_1-62-39.jpg",
+      "outcome": "described"
+    },
+    {
+      "path": "data/validation/AMSMB_1-62-39.json",
+      "outcome": "described"
+    }
+  ]
+}

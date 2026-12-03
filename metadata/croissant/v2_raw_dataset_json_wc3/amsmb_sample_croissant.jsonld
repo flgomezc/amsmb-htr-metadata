@@ -1,0 +1,1329 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "rai": "http://mlcommons.org/croissant/RAI/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "equivalentProperty": "cr:equivalentProperty",
+    "examples": {
+      "@id": "cr:examples",
+      "@type": "@json"
+    },
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "samplingRate": "cr:samplingRate",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "@id": "https://dataverse.bsc.es/dataset.xhtml?persistentId=perma:BSC/0VB0MC",
+  "name": "AMSMB HTR dataset (sample, W3C annotations)",
+  "description": "Sample of 3 of the 100 documents (one per split) of a dataset for handwritten text recognition in medieval notarial charters written on parchment (1208-1499), mainly in Medieval Latin with some Medieval Catalan, from the Archive of the Marquises of Santa Maria de Barberà (AMSMB). Page images with W3C Web Annotations (JSON-LD) derived from the eScriptorium PageXML: zones, text lines with their transcription, and baselines.",
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "citeAs": "Coll Ardanuy, Mariona; Cuadrada, Coral; Sarobe, Ramon, 2025, A Dataset for Handwritten Text Recognition in Medieval Notarial Charters Written on Parchment, https://dataverse.bsc.es/dataset.xhtml?persistentId=perma:BSC/0VB0MC, BSC Dataverse, V1",
+  "creator": [
+    {
+      "@type": "sc:Person",
+      "name": "Mariona Coll Ardanuy"
+    },
+    {
+      "@type": "sc:Person",
+      "name": "Coral Cuadrada"
+    },
+    {
+      "@type": "sc:Person",
+      "name": "Ramon Sarobe"
+    }
+  ],
+  "inLanguage": [
+    "la",
+    "ca"
+  ],
+  "keywords": [
+    "handwritten text recognition",
+    "HTR",
+    "medieval charters",
+    "notarial documents",
+    "parchment",
+    "W3C Web Annotation"
+  ],
+  "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "publisher": {
+    "@type": "sc:Organization",
+    "name": "BSC Dataverse"
+  },
+  "url": "https://dataverse.bsc.es/dataset.xhtml?persistentId=perma:BSC/0VB0MC",
+  "version": "1.0.0",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "file_0",
+      "name": "metadata.csv",
+      "contentSize": "310",
+      "contentUrl": "metadata.csv",
+      "encodingFormat": "text/csv",
+      "sha256": "45b6cdcc1b31999f1f9f4cc087a2f3e68994b6d203126fa0fdbf03e26952c64b"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "file_1",
+      "name": "AMSMB_1-1-17.json",
+      "contentSize": "92537",
+      "contentUrl": "data/train/AMSMB_1-1-17.json",
+      "encodingFormat": "application/json",
+      "sha256": "cd7e6336461a0dbbdb5df9c7f2141c283b47f9a44d589420163bfcc30dc0f58a"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "file_2",
+      "name": "AMSMB_1-1-17.jpg",
+      "contentSize": "1980503",
+      "contentUrl": "data/train/AMSMB_1-1-17.jpg",
+      "encodingFormat": "image/jpeg",
+      "sha256": "8755490c1982566b5bd8fc971882056d0a13ce0567d68c38025741e68c666475"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "file_3",
+      "name": "AMSMB_1-3-100.json",
+      "contentSize": "93101",
+      "contentUrl": "data/test/AMSMB_1-3-100.json",
+      "encodingFormat": "application/json",
+      "sha256": "7f5ded4ca440c764fb67928fd758096514518964f79f80275d935ac594d47d3d"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "file_4",
+      "name": "AMSMB_1-3-100.jpg",
+      "contentSize": "906907",
+      "contentUrl": "data/test/AMSMB_1-3-100.jpg",
+      "encodingFormat": "image/jpeg",
+      "sha256": "b759798ebb814413090d6e13590efa1811126a9659e80b30a6d69f8289ec31ff"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "file_5",
+      "name": "AMSMB_1-62-39.jpg",
+      "contentSize": "4110955",
+      "contentUrl": "data/validation/AMSMB_1-62-39.jpg",
+      "encodingFormat": "image/jpeg",
+      "sha256": "5107ef3cd9cc048a5b14747b443673e06ca1bcb55f4df6d7cfabfb463789c99e"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "file_6",
+      "name": "AMSMB_1-62-39.json",
+      "contentSize": "197868",
+      "contentUrl": "data/validation/AMSMB_1-62-39.json",
+      "encodingFormat": "application/json",
+      "sha256": "e0008f125f44cd10eeaef385474380c78f26d0b7a294ab93a945b61f0cbd2b4c"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "image-files",
+      "name": "Image files",
+      "description": "3 image files (JPEG (3))",
+      "encodingFormat": "image/jpeg",
+      "includes": [
+        "**/*.jpg",
+        "*.jpg"
+      ]
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "@id": "metadata",
+      "name": "metadata",
+      "description": "Records from metadata.csv",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "metadata/reference",
+          "name": "reference",
+          "description": "Column 'reference' from metadata.csv",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file_0"
+            },
+            "extract": {
+              "column": "reference"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "metadata/split",
+          "name": "split",
+          "description": "Column 'split' from metadata.csv",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file_0"
+            },
+            "extract": {
+              "column": "split"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "metadata/date",
+          "name": "date",
+          "description": "Column 'date' from metadata.csv",
+          "dataType": "cr:Int64",
+          "source": {
+            "fileObject": {
+              "@id": "file_0"
+            },
+            "extract": {
+              "column": "date"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "metadata/archive",
+          "name": "archive",
+          "description": "Column 'archive' from metadata.csv",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file_0"
+            },
+            "extract": {
+              "column": "archive"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "metadata/signature",
+          "name": "signature",
+          "description": "Column 'signature' from metadata.csv",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file_0"
+            },
+            "extract": {
+              "column": "signature"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "metadata/scrivener_notary",
+          "name": "scrivener/notary",
+          "description": "Column 'scrivener/notary' from metadata.csv",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file_0"
+            },
+            "extract": {
+              "column": "scrivener/notary"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "metadata/type",
+          "name": "type",
+          "description": "Column 'type' from metadata.csv",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file_0"
+            },
+            "extract": {
+              "column": "type"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "metadata/material",
+          "name": "material",
+          "description": "Column 'material' from metadata.csv",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file_0"
+            },
+            "extract": {
+              "column": "material"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "metadata/folder",
+          "name": "folder",
+          "description": "Column 'folder' from metadata.csv",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file_0"
+            },
+            "extract": {
+              "column": "folder"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "AMSMB_1-1-17",
+      "name": "AMSMB_1-1-17",
+      "description": "Records from AMSMB_1-1-17.json (1 rows)",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "AMSMB_1-1-17/_context",
+          "name": "@context",
+          "description": "Column '@context'",
+          "dataType": "sc:URL",
+          "source": {
+            "fileObject": {
+              "@id": "file_1"
+            },
+            "extract": {
+              "column": "@context"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "AMSMB_1-1-17/id",
+          "name": "id",
+          "description": "Column 'id'",
+          "dataType": "sc:URL",
+          "source": {
+            "fileObject": {
+              "@id": "file_1"
+            },
+            "extract": {
+              "column": "id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "AMSMB_1-1-17/items",
+          "name": "items",
+          "description": "Column 'items'",
+          "cr:arrayShape": "-1",
+          "cr:isArray": true,
+          "source": {
+            "fileObject": {
+              "@id": "file_1"
+            },
+            "extract": {
+              "column": "items"
+            }
+          },
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "AMSMB_1-1-17/items/body",
+              "name": "body",
+              "description": "Field 'body'",
+              "cr:arrayShape": "-1",
+              "cr:isArray": true,
+              "source": {
+                "fileObject": {
+                  "@id": "file_1"
+                },
+                "extract": {
+                  "column": "items/body"
+                }
+              },
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "AMSMB_1-1-17/items/body/format",
+                  "name": "format",
+                  "description": "Field 'format'",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileObject": {
+                      "@id": "file_1"
+                    },
+                    "extract": {
+                      "column": "items/body/format"
+                    }
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "AMSMB_1-1-17/items/body/purpose",
+                  "name": "purpose",
+                  "description": "Field 'purpose'",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileObject": {
+                      "@id": "file_1"
+                    },
+                    "extract": {
+                      "column": "items/body/purpose"
+                    }
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "AMSMB_1-1-17/items/body/selector",
+                  "name": "selector",
+                  "description": "Field 'selector'",
+                  "source": {
+                    "fileObject": {
+                      "@id": "file_1"
+                    },
+                    "extract": {
+                      "column": "items/body/selector"
+                    }
+                  },
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "AMSMB_1-1-17/items/body/selector/type",
+                      "name": "type",
+                      "description": "Field 'type'",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileObject": {
+                          "@id": "file_1"
+                        },
+                        "extract": {
+                          "column": "items/body/selector/type"
+                        }
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "AMSMB_1-1-17/items/body/selector/value",
+                      "name": "value",
+                      "description": "Field 'value'",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileObject": {
+                          "@id": "file_1"
+                        },
+                        "extract": {
+                          "column": "items/body/selector/value"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "AMSMB_1-1-17/items/body/source",
+                  "name": "source",
+                  "description": "Field 'source'",
+                  "dataType": "sc:URL",
+                  "source": {
+                    "fileObject": {
+                      "@id": "file_1"
+                    },
+                    "extract": {
+                      "column": "items/body/source"
+                    }
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "AMSMB_1-1-17/items/body/type",
+                  "name": "type",
+                  "description": "Field 'type'",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileObject": {
+                      "@id": "file_1"
+                    },
+                    "extract": {
+                      "column": "items/body/type"
+                    }
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "AMSMB_1-1-17/items/body/value",
+                  "name": "value",
+                  "description": "Field 'value'",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileObject": {
+                      "@id": "file_1"
+                    },
+                    "extract": {
+                      "column": "items/body/value"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "AMSMB_1-1-17/items/id",
+              "name": "id",
+              "description": "Field 'id'",
+              "dataType": "sc:URL",
+              "source": {
+                "fileObject": {
+                  "@id": "file_1"
+                },
+                "extract": {
+                  "column": "items/id"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "AMSMB_1-1-17/items/motivation",
+              "name": "motivation",
+              "description": "Field 'motivation'",
+              "dataType": "sc:Text",
+              "source": {
+                "fileObject": {
+                  "@id": "file_1"
+                },
+                "extract": {
+                  "column": "items/motivation"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "AMSMB_1-1-17/items/target",
+              "name": "target",
+              "description": "Field 'target'",
+              "source": {
+                "fileObject": {
+                  "@id": "file_1"
+                },
+                "extract": {
+                  "column": "items/target"
+                }
+              },
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "AMSMB_1-1-17/items/target/selector",
+                  "name": "selector",
+                  "description": "Field 'selector'",
+                  "source": {
+                    "fileObject": {
+                      "@id": "file_1"
+                    },
+                    "extract": {
+                      "column": "items/target/selector"
+                    }
+                  },
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "AMSMB_1-1-17/items/target/selector/type",
+                      "name": "type",
+                      "description": "Field 'type'",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileObject": {
+                          "@id": "file_1"
+                        },
+                        "extract": {
+                          "column": "items/target/selector/type"
+                        }
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "AMSMB_1-1-17/items/target/selector/value",
+                      "name": "value",
+                      "description": "Field 'value'",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileObject": {
+                          "@id": "file_1"
+                        },
+                        "extract": {
+                          "column": "items/target/selector/value"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "AMSMB_1-1-17/items/target/source",
+                  "name": "source",
+                  "description": "Field 'source'",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileObject": {
+                      "@id": "file_1"
+                    },
+                    "extract": {
+                      "column": "items/target/source"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "AMSMB_1-1-17/items/type",
+              "name": "type",
+              "description": "Field 'type'",
+              "dataType": "sc:Text",
+              "source": {
+                "fileObject": {
+                  "@id": "file_1"
+                },
+                "extract": {
+                  "column": "items/type"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "AMSMB_1-1-17/type",
+          "name": "type",
+          "description": "Column 'type'",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file_1"
+            },
+            "extract": {
+              "column": "type"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "AMSMB_1-3-100",
+      "name": "AMSMB_1-3-100",
+      "description": "Records from AMSMB_1-3-100.json (1 rows)",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "AMSMB_1-3-100/_context",
+          "name": "@context",
+          "description": "Column '@context'",
+          "dataType": "sc:URL",
+          "source": {
+            "fileObject": {
+              "@id": "file_3"
+            },
+            "extract": {
+              "column": "@context"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "AMSMB_1-3-100/id",
+          "name": "id",
+          "description": "Column 'id'",
+          "dataType": "sc:URL",
+          "source": {
+            "fileObject": {
+              "@id": "file_3"
+            },
+            "extract": {
+              "column": "id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "AMSMB_1-3-100/items",
+          "name": "items",
+          "description": "Column 'items'",
+          "cr:arrayShape": "-1",
+          "cr:isArray": true,
+          "source": {
+            "fileObject": {
+              "@id": "file_3"
+            },
+            "extract": {
+              "column": "items"
+            }
+          },
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "AMSMB_1-3-100/items/body",
+              "name": "body",
+              "description": "Field 'body'",
+              "cr:arrayShape": "-1",
+              "cr:isArray": true,
+              "source": {
+                "fileObject": {
+                  "@id": "file_3"
+                },
+                "extract": {
+                  "column": "items/body"
+                }
+              },
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "AMSMB_1-3-100/items/body/format",
+                  "name": "format",
+                  "description": "Field 'format'",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileObject": {
+                      "@id": "file_3"
+                    },
+                    "extract": {
+                      "column": "items/body/format"
+                    }
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "AMSMB_1-3-100/items/body/purpose",
+                  "name": "purpose",
+                  "description": "Field 'purpose'",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileObject": {
+                      "@id": "file_3"
+                    },
+                    "extract": {
+                      "column": "items/body/purpose"
+                    }
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "AMSMB_1-3-100/items/body/selector",
+                  "name": "selector",
+                  "description": "Field 'selector'",
+                  "source": {
+                    "fileObject": {
+                      "@id": "file_3"
+                    },
+                    "extract": {
+                      "column": "items/body/selector"
+                    }
+                  },
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "AMSMB_1-3-100/items/body/selector/type",
+                      "name": "type",
+                      "description": "Field 'type'",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileObject": {
+                          "@id": "file_3"
+                        },
+                        "extract": {
+                          "column": "items/body/selector/type"
+                        }
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "AMSMB_1-3-100/items/body/selector/value",
+                      "name": "value",
+                      "description": "Field 'value'",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileObject": {
+                          "@id": "file_3"
+                        },
+                        "extract": {
+                          "column": "items/body/selector/value"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "AMSMB_1-3-100/items/body/source",
+                  "name": "source",
+                  "description": "Field 'source'",
+                  "dataType": "sc:URL",
+                  "source": {
+                    "fileObject": {
+                      "@id": "file_3"
+                    },
+                    "extract": {
+                      "column": "items/body/source"
+                    }
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "AMSMB_1-3-100/items/body/type",
+                  "name": "type",
+                  "description": "Field 'type'",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileObject": {
+                      "@id": "file_3"
+                    },
+                    "extract": {
+                      "column": "items/body/type"
+                    }
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "AMSMB_1-3-100/items/body/value",
+                  "name": "value",
+                  "description": "Field 'value'",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileObject": {
+                      "@id": "file_3"
+                    },
+                    "extract": {
+                      "column": "items/body/value"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "AMSMB_1-3-100/items/id",
+              "name": "id",
+              "description": "Field 'id'",
+              "dataType": "sc:URL",
+              "source": {
+                "fileObject": {
+                  "@id": "file_3"
+                },
+                "extract": {
+                  "column": "items/id"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "AMSMB_1-3-100/items/motivation",
+              "name": "motivation",
+              "description": "Field 'motivation'",
+              "dataType": "sc:Text",
+              "source": {
+                "fileObject": {
+                  "@id": "file_3"
+                },
+                "extract": {
+                  "column": "items/motivation"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "AMSMB_1-3-100/items/target",
+              "name": "target",
+              "description": "Field 'target'",
+              "source": {
+                "fileObject": {
+                  "@id": "file_3"
+                },
+                "extract": {
+                  "column": "items/target"
+                }
+              },
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "AMSMB_1-3-100/items/target/selector",
+                  "name": "selector",
+                  "description": "Field 'selector'",
+                  "source": {
+                    "fileObject": {
+                      "@id": "file_3"
+                    },
+                    "extract": {
+                      "column": "items/target/selector"
+                    }
+                  },
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "AMSMB_1-3-100/items/target/selector/type",
+                      "name": "type",
+                      "description": "Field 'type'",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileObject": {
+                          "@id": "file_3"
+                        },
+                        "extract": {
+                          "column": "items/target/selector/type"
+                        }
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "AMSMB_1-3-100/items/target/selector/value",
+                      "name": "value",
+                      "description": "Field 'value'",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileObject": {
+                          "@id": "file_3"
+                        },
+                        "extract": {
+                          "column": "items/target/selector/value"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "AMSMB_1-3-100/items/target/source",
+                  "name": "source",
+                  "description": "Field 'source'",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileObject": {
+                      "@id": "file_3"
+                    },
+                    "extract": {
+                      "column": "items/target/source"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "AMSMB_1-3-100/items/type",
+              "name": "type",
+              "description": "Field 'type'",
+              "dataType": "sc:Text",
+              "source": {
+                "fileObject": {
+                  "@id": "file_3"
+                },
+                "extract": {
+                  "column": "items/type"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "AMSMB_1-3-100/type",
+          "name": "type",
+          "description": "Column 'type'",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file_3"
+            },
+            "extract": {
+              "column": "type"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "AMSMB_1-62-39",
+      "name": "AMSMB_1-62-39",
+      "description": "Records from AMSMB_1-62-39.json (1 rows)",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "AMSMB_1-62-39/_context",
+          "name": "@context",
+          "description": "Column '@context'",
+          "dataType": "sc:URL",
+          "source": {
+            "fileObject": {
+              "@id": "file_6"
+            },
+            "extract": {
+              "column": "@context"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "AMSMB_1-62-39/id",
+          "name": "id",
+          "description": "Column 'id'",
+          "dataType": "sc:URL",
+          "source": {
+            "fileObject": {
+              "@id": "file_6"
+            },
+            "extract": {
+              "column": "id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "AMSMB_1-62-39/items",
+          "name": "items",
+          "description": "Column 'items'",
+          "cr:arrayShape": "-1",
+          "cr:isArray": true,
+          "source": {
+            "fileObject": {
+              "@id": "file_6"
+            },
+            "extract": {
+              "column": "items"
+            }
+          },
+          "subField": [
+            {
+              "@type": "cr:Field",
+              "@id": "AMSMB_1-62-39/items/body",
+              "name": "body",
+              "description": "Field 'body'",
+              "cr:arrayShape": "-1",
+              "cr:isArray": true,
+              "source": {
+                "fileObject": {
+                  "@id": "file_6"
+                },
+                "extract": {
+                  "column": "items/body"
+                }
+              },
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "AMSMB_1-62-39/items/body/format",
+                  "name": "format",
+                  "description": "Field 'format'",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileObject": {
+                      "@id": "file_6"
+                    },
+                    "extract": {
+                      "column": "items/body/format"
+                    }
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "AMSMB_1-62-39/items/body/purpose",
+                  "name": "purpose",
+                  "description": "Field 'purpose'",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileObject": {
+                      "@id": "file_6"
+                    },
+                    "extract": {
+                      "column": "items/body/purpose"
+                    }
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "AMSMB_1-62-39/items/body/selector",
+                  "name": "selector",
+                  "description": "Field 'selector'",
+                  "source": {
+                    "fileObject": {
+                      "@id": "file_6"
+                    },
+                    "extract": {
+                      "column": "items/body/selector"
+                    }
+                  },
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "AMSMB_1-62-39/items/body/selector/type",
+                      "name": "type",
+                      "description": "Field 'type'",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileObject": {
+                          "@id": "file_6"
+                        },
+                        "extract": {
+                          "column": "items/body/selector/type"
+                        }
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "AMSMB_1-62-39/items/body/selector/value",
+                      "name": "value",
+                      "description": "Field 'value'",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileObject": {
+                          "@id": "file_6"
+                        },
+                        "extract": {
+                          "column": "items/body/selector/value"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "AMSMB_1-62-39/items/body/source",
+                  "name": "source",
+                  "description": "Field 'source'",
+                  "dataType": "sc:URL",
+                  "source": {
+                    "fileObject": {
+                      "@id": "file_6"
+                    },
+                    "extract": {
+                      "column": "items/body/source"
+                    }
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "AMSMB_1-62-39/items/body/type",
+                  "name": "type",
+                  "description": "Field 'type'",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileObject": {
+                      "@id": "file_6"
+                    },
+                    "extract": {
+                      "column": "items/body/type"
+                    }
+                  }
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "AMSMB_1-62-39/items/body/value",
+                  "name": "value",
+                  "description": "Field 'value'",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileObject": {
+                      "@id": "file_6"
+                    },
+                    "extract": {
+                      "column": "items/body/value"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "AMSMB_1-62-39/items/id",
+              "name": "id",
+              "description": "Field 'id'",
+              "dataType": "sc:URL",
+              "source": {
+                "fileObject": {
+                  "@id": "file_6"
+                },
+                "extract": {
+                  "column": "items/id"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "AMSMB_1-62-39/items/motivation",
+              "name": "motivation",
+              "description": "Field 'motivation'",
+              "dataType": "sc:Text",
+              "source": {
+                "fileObject": {
+                  "@id": "file_6"
+                },
+                "extract": {
+                  "column": "items/motivation"
+                }
+              }
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "AMSMB_1-62-39/items/target",
+              "name": "target",
+              "description": "Field 'target'",
+              "source": {
+                "fileObject": {
+                  "@id": "file_6"
+                },
+                "extract": {
+                  "column": "items/target"
+                }
+              },
+              "subField": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "AMSMB_1-62-39/items/target/selector",
+                  "name": "selector",
+                  "description": "Field 'selector'",
+                  "source": {
+                    "fileObject": {
+                      "@id": "file_6"
+                    },
+                    "extract": {
+                      "column": "items/target/selector"
+                    }
+                  },
+                  "subField": [
+                    {
+                      "@type": "cr:Field",
+                      "@id": "AMSMB_1-62-39/items/target/selector/type",
+                      "name": "type",
+                      "description": "Field 'type'",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileObject": {
+                          "@id": "file_6"
+                        },
+                        "extract": {
+                          "column": "items/target/selector/type"
+                        }
+                      }
+                    },
+                    {
+                      "@type": "cr:Field",
+                      "@id": "AMSMB_1-62-39/items/target/selector/value",
+                      "name": "value",
+                      "description": "Field 'value'",
+                      "dataType": "sc:Text",
+                      "source": {
+                        "fileObject": {
+                          "@id": "file_6"
+                        },
+                        "extract": {
+                          "column": "items/target/selector/value"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "@type": "cr:Field",
+                  "@id": "AMSMB_1-62-39/items/target/source",
+                  "name": "source",
+                  "description": "Field 'source'",
+                  "dataType": "sc:Text",
+                  "source": {
+                    "fileObject": {
+                      "@id": "file_6"
+                    },
+                    "extract": {
+                      "column": "items/target/source"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "@type": "cr:Field",
+              "@id": "AMSMB_1-62-39/items/type",
+              "name": "type",
+              "description": "Field 'type'",
+              "dataType": "sc:Text",
+              "source": {
+                "fileObject": {
+                  "@id": "file_6"
+                },
+                "extract": {
+                  "column": "items/type"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "AMSMB_1-62-39/type",
+          "name": "type",
+          "description": "Column 'type'",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file_6"
+            },
+            "extract": {
+              "column": "type"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "images",
+      "name": "images",
+      "description": "3 images (3042-6450x1517-3596): JPEG (3)",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "images/image_content",
+          "name": "image",
+          "description": "Image content (3 files, JPEG (3))",
+          "dataType": "sc:ImageObject",
+          "source": {
+            "fileSet": {
+              "@id": "image-files"
+            },
+            "extract": {
+              "fileProperty": "content"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "temporalCoverage": "1208/1499"
+}
