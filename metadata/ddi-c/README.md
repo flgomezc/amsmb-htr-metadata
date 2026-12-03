@@ -73,6 +73,10 @@ Describe the images and transcriptions as data files, each with its own `fileDsc
   - The transcriptions are Medieval Latin, with some Medieval Catalan. RFC 5646 has `la` and `ca`, but no code for the medieval varieties, so the element text should say "Medieval Latin" and "Medieval Catalan".
 - **Content:** `fileTxt/fileCont` gives a free-text description of the file's contents.
 - **Checksums:** `fileTxt/dataFingerprint` could carry the checksums that Dataverse already computes.
+- **Dates of the transcriptions:** each PageXML file has `Metadata/Created` and `Metadata/LastChange`, written by eScriptorium. They range from 2024-12-10 to 2025-02-27 across the 100 files. Those dates belong to the file, not to the charter, whose year is the `date` column in `metadata.tab`. Candidates for where to put them:
+  - `fileTxt/fileCitation/prodStmt/prodDate` for `Created`.
+  - `fileTxt/verStmt/version/@date` for `LastChange`.
+  - Or a range for the whole set, if we use one `fileDscr` per kind of file.
 - **To decide:** whether to use one `fileDscr` per file or one per kind of file. Per file is closer to Dataverse's model, but it repeats a lot across 100 documents.
 
 ### 3. Add `fileDerivation`: the transcriptions derive from the images
@@ -122,5 +126,6 @@ Validate each output against the 2.6 XSD. The XSD imports `xml.xsd`, `ddi-xhtml1
 ## Files
 
 - `README.md`: this plan.
+- `01_concept.md`: task 1 working notes. For each variable, it gives the original description, the concepts chosen, and a draft of the XML.
 - `20261203_dataverse-export_original_ddi-codebook_v2_5.xml`: the original DDI-Codebook 2.5 export from BSC Dataverse, downloaded on 2026-12-03. Don't edit it.
 - Edited versions, added as the tasks progress. Name them after the original, with the task and the target version, for example `20261203_task1-concepts_ddi-codebook_v2_6.xml`.
