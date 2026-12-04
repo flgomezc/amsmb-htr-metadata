@@ -77,34 +77,32 @@ Describe the images and transcriptions as data files, each with its own `fileDsc
   - `fileTxt/fileCitation/prodStmt/prodDate` for `Created`.
   - `fileTxt/verStmt/version/@date` for `LastChange`.
   - Or a range for the whole set, if we use one `fileDscr` per kind of file.
-- **To decide:** whether to use one `fileDscr` per file or one per kind of file. Per file is closer to Dataverse's model, but it repeats a lot across 100 documents.
+- **Decided:** one `fileDscr` per file, with the file name as the `fileTxt` ID. See `02_file_description.md`.
 
 ### 3. Add `fileDerivation`: the transcriptions derive from the images
 
 `fileDerivation` is a child of `fileDscr` (0..1).
 
 - **Source:** `@sourceFiles` (IDREFS, required) lists the `ID`s of the source `fileTxt` elements, so the image's `fileTxt` needs an `ID`.
-- **Process:** `fileCommand/drvdesc` describes the derivation, and `fileCommand/drvcmd` records the command that ran it. Here the derivation is HTR transcription in eScriptorium followed by a PageXML export, not a command.
-- **Mismatch:** the schema's example is about statistical processing, such as dropping variables with SPSS or SDTL. Using `fileDerivation` for image-to-transcription derivation stretches its intended use, so record how well it fits.
+- **Process:** `fileCommand` (optional) holds `drvdesc`, a description, and `drvcmd`, the command that ran. `drvcmd` is required inside `fileCommand`.
+- **Mismatch:** the schema's example is about statistical processing, such as dropping variables with SPSS or SDTL. Here the commands are not known, and most of the work was done by hand.
 - **Dependency:** task 2 has to come first, because the images must be in `fileDscr`. An `otherMat` element can't be the target of `sourceFiles`.
+- **Decided:** `sourceFiles` only, with no `fileCommand`, and the process described in a `notes` element. See `03_file_derivation.md`, which also lists the limitations of DDI-C found here.
 
 Example:
 
 ```xml
-<fileDscr ID="F_AMSMB_1-1-17_jpg">
-  <fileTxt ID="FT_AMSMB_1-1-17_jpg" mimeType="image/jpeg">
+<fileDscr URI="https://dataverse.bsc.es/api/access/datafile/882">
+  <fileTxt ID="AMSMB_1-1-17.jpg" mimeType="image/jpeg">
     <fileName>AMSMB_1-1-17.jpg</fileName>
   </fileTxt>
 </fileDscr>
-<fileDscr ID="F_AMSMB_1-1-17_xml">
-  <fileTxt mimeType="application/xml">
+<fileDscr URI="https://dataverse.bsc.es/api/access/datafile/835">
+  <fileTxt ID="AMSMB_1-1-17.xml" mimeType="text/xml">
     <fileName>AMSMB_1-1-17.xml</fileName>
   </fileTxt>
-  <fileDerivation sourceFiles="FT_AMSMB_1-1-17_jpg">
-    <fileCommand>
-      <drvdesc>Transcription of the page image in eScriptorium, exported as PageXML (2019-07-15).</drvdesc>
-    </fileCommand>
-  </fileDerivation>
+  <fileDerivation sourceFiles="AMSMB_1-1-17.jpg"/>
+  <notes type="derivation" subject="Derivation">Transcribed from the JPEG image by Ramon Sarobe in eScriptorium 0.14.2 ...</notes>
 </fileDscr>
 ```
 
@@ -121,13 +119,22 @@ Move `metadata.tab` from `fileDscr` to `otherMat`, and embed its contents as a `
 
 ## Validation
 
-Validate each output against the 2.6 XSD. The XSD imports `xml.xsd`, `ddi-xhtml11.xsd`, and `dcterms.xsd` from the same directory, so download those alongside it.
+Validate each output against the 2.6 XSD, for example with `xmllint --noout --schema codebook.xsd <file>.xml`.
+
+The XSD imports `xml.xsd`, `ddi-xhtml11.xsd`, and `dcterms.xsd` from the same directory, and those import more files. Assembling the set takes three sources (checked 2026-12-04):
+
+- **From the 2.6 directory** (`https://ddialliance.org/hubfs/Specification/DDI-Codebook/2.6/XMLSchema/`): `codebook.xsd`, `xml.xsd`, `dcterms.xsd`, `dc.xsd`, `dcmitype.xsd`, `ddi-xhtml11.xsd`, `ddi-xhtml11-model-1.xsd`, and `ddi-xhtml11-modules-1.xsd`.
+- **From the 2.5 directory's `XHTML/` folder** (`https://ddialliance.org/hubfs/Specification/DDI-Codebook/2.5/XMLSchema/XHTML/`): the XHTML modules that `ddi-xhtml11-modules-1.xsd` includes from `XHTML/`. The 2.6 directory doesn't publish them, and W3C's current modules don't work with DDI's redefinitions.
+- **From W3C** (`http://www.w3.org/MarkUp/SCHEMA/`): the remaining XHTML modules that DDI doesn't publish, such as `xhtml-edit-1.xsd`.
+
+`xmllint` then warns about missing `.ent` entity files and duplicate imports of `xml.xsd`; neither affects validation.
 
 ## Files
 
 - `README.md`: this plan.
 - `01_concept.md`: task 1 working notes. For each variable, it gives the original description, the concepts chosen, and a draft of the XML.
 - `02_file_description.md`: task 2 working notes, with the decisions and an example `fileDscr` for an image and a transcription.
+- `03_file_derivation.md`: task 3 working notes, with how the files were made, the decision, and the limitations of DDI-C found.
 - `20261203_dataverse-export_original_ddi-codebook_v2_5.xml`: the original DDI-Codebook 2.5 export from BSC Dataverse, downloaded on 2026-12-03. Don't edit it.
 - `20261203_dataverse-export_beauty_ddi-codebook_v2_5.xml`: the same export, indented with line breaks so it can be read. Its XML content is identical to the original; only whitespace differs.
 - `dataset.json`: the dataset's record from the Dataverse native API (`GET https://dataverse.bsc.es/api/datasets/:persistentId/?persistentId=perma:BSC/0VB0MC`), fetched on 2026-12-04. It gives the published version (1.1), dates, and each file's ID, size, and MD5 checksum. Don't edit it.
