@@ -216,11 +216,13 @@ Fill in the "Concepts" list for each variable. Add more items if a variable need
       <codeListVersionID>1.1.2</codeListVersionID>
       <codeListURN>urn:ddi:int.ddi.cv:DateType:1.1.2</codeListURN>
       <usage>
-        <selector>/codeBook/dataDscr/var[@name='date']/varFormat</selector>
-        <attribute>otherCategory</attribute>
+        <selector>/codeBook/dataDscr/var/varFormat</selector>
+        <attribute>@otherCategory</attribute>
       </usage>
     </controlledVocabUsed>
     ```
+
+  - **Corrected (2026-12-04) after validating against the 2.6 XSD:** `selector` takes a simple path with no `[@name='date']` filter, and `attribute` needs a leading `@`. Without the filter, the selector covers every `varFormat`, which is accurate here, because `date` is the only variable that uses `otherCategory`.
 
   - **Why `URI`:** `otherCategory` only takes a code (`xs:NMTOKEN`), so the term's URI can't go there. `varFormat/@URI`, "a network identifier for the format definition", is the attribute that can hold it.
   - **Note:** `category` also accepts `date` directly, but that only says "a date". `other` plus `GYear` is what records "year only".

@@ -1,0 +1,770 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<codeBook xmlns="ddi:codebook:2_6"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="ddi:codebook:2_6 https://ddialliance.org/hubfs/Specification/DDI-Codebook/2.6/XMLSchema/codebook.xsd"
+          version="2.6">
+
+<!-- ================================================================== -->
+<!-- docDscr: this metadata document                                    -->
+<!-- ================================================================== -->
+<docDscr>
+  <citation>
+    <titlStmt>
+      <titl>DDI-Codebook 2.6 for "A Dataset for Handwritten Text Recognition in Medieval Notarial Charters Written on Parchment": sample of 3 charters</titl>
+    </titlStmt>
+    <prodStmt>
+      <prodDate date="2026-12-04">2026-12-04</prodDate>
+    </prodStmt>
+  </citation>
+  <controlledVocabUsed>
+    <codeListID>DateType</codeListID>
+    <codeListName>Date Type</codeListName>
+    <codeListAgencyName>DDI Alliance</codeListAgencyName>
+    <codeListVersionID>1.1.2</codeListVersionID>
+    <codeListURN>urn:ddi:int.ddi.cv:DateType:1.1.2</codeListURN>
+    <usage>
+      <selector>/codeBook/dataDscr/var/varFormat</selector>
+      <attribute>@otherCategory</attribute>
+    </usage>
+  </controlledVocabUsed>
+  <controlledVocabUsed>
+    <codeListID>file-type</codeListID>
+    <codeListName>File type</codeListName>
+    <codeListAgencyName>Publications Office of the European Union</codeListAgencyName>
+    <usage>
+      <selector>/codeBook/fileDscr/fileTxt/format</selector>
+    </usage>
+  </controlledVocabUsed>
+  <notes type="scope" subject="Scope of this codebook">Hand-built from the DDI-Codebook 2.5 export of BSC Dataverse (downloaded 2026-12-03) and the working notes in metadata/ddi-c (tasks 1 to 3). It describes the study, metadata.tab and its 9 variables in full (100 charters), and only 3 of the 100 charters: AMSMB_1-1-17 (train), AMSMB_1-62-39 (validation), and AMSMB_1-3-100 (test), that is 6 of the 200 image and transcription files. It also describes Datasheet.pdf. README.md is left out.</notes>
+</docDscr>
+
+<!-- ================================================================== -->
+<!-- stdyDscr: from the Dataverse export, moved to the 2.6 namespace    -->
+<!-- ================================================================== -->
+<stdyDscr>
+  <citation>
+    <titlStmt>
+      <titl>A Dataset for Handwritten Text Recognition in Medieval Notarial Charters Written on Parchment</titl>
+      <altTitl>AMSMB HTR</altTitl>
+      <IDNo agency="perma">perma:BSC/0VB0MC</IDNo>
+    </titlStmt>
+    <rspStmt>
+      <AuthEnty affiliation="https://ror.org/05sd8tv96">Coll Ardanuy, Mariona</AuthEnty>
+      <AuthEnty affiliation="https://ror.org/05sd8tv96">Cuadrada, Coral</AuthEnty>
+      <AuthEnty affiliation="https://ror.org/05sd8tv96"
+                agentIdentifier="https://orcid.org/0000-0003-2099-3567"
+                typeOfAgentIdentifier="ORCID"
+                isPersistentIdentifier="true">Sarobe, Ramon</AuthEnty>
+      <othId role="Other">Arxiu dels Marquesos de Santa Maria de Barberà</othId>
+      <othId role="Other">Arxiu Municipal de Vilassar de Dalt</othId>
+    </rspStmt>
+    <prodStmt>
+      <producer affiliation="Barcelona Supercomputing Center" abbr="BSC">Barcelona Supercomputing Center</producer>
+      <prodDate>2025-03-14</prodDate>
+      <prodPlac>Barcelona</prodPlac>
+      <software version="0.14.2">eScriptorium</software>
+      <grantNo agency="AI4S fellowship within the “Generación D” initiative by Red.es, Ministerio para la Transformación Digital y de la Función Pública, for talent attraction, funded by NextGenerationEU through PRTR">C005/24-ED CV1</grantNo>
+    </prodStmt>
+    <distStmt>
+      <distrbtr source="archive">BSC Dataverse</distrbtr>
+      <distrbtr affiliation="Barcelona Supercomputing Center" abbr="BSC" URI="https://bsc.es/">Barcelona Supercomputing Center</distrbtr>
+      <contact affiliation="Barcelona Supercomputing Center (BSC)">Coll Ardanuy, Mariona</contact>
+      <depositr>Coll Ardanuy, Mariona</depositr>
+      <depDate>2025-06-04</depDate>
+      <distDate>2025-06-06</distDate>
+    </distStmt>
+    <holdings URI="https://dataverse.bsc.es/dataset.xhtml?persistentId=perma:BSC/0VB0MC"/>
+  </citation>
+  <stdyInfo>
+    <subject>
+      <keyword xml:lang="en">Arts and Humanities</keyword>
+      <keyword>handwritten text recognition</keyword>
+      <keyword>Late Middle Ages</keyword>
+      <keyword>automatic transcription</keyword>
+      <topcClas>medieval history</topcClas>
+      <topcClas>artificial intelligence</topcClas>
+      <topcClas>archival history</topcClas>
+      <topcClas>diplomatics</topcClas>
+      <topcClas>paleography</topcClas>
+      <topcClas>document analysis and recognition</topcClas>
+    </subject>
+    <abstract date="2025-06-26">We present a new dataset for the task of handwritten text recognition on medieval manuscripts, focusing on notarial charters written on parchment dating from the 13th to 15th centuries. Our dataset is comprised of 100 digitized manuscripts (3,369 lines), which have been carefully selected to represent the large variation that is present in the sources, encompassing at least 80 distinct hands and various document types (from sales and inventories to last wills and marriage contracts). Written primarily in Medieval Latin with fragments in Medieval Catalan, these manuscripts exhibit varying stages of preservation and degrees of deterioration, resulting in a very heterogeneous dataset. The dataset consists of 100 images and their associated transcriptions in the PageXML format, as well as a csv file with metadata for each element. The process of creation of the dataset is documented in the accompanying datasheet.</abstract>
+    <sumDscr>
+      <timePrd cycle="P1" event="start" date="1208-01-01">1208-01-01</timePrd>
+      <timePrd cycle="P1" event="end" date="1499-12-31">1499-12-31</timePrd>
+      <collDate cycle="P1" event="start" date="2024-08-01">2024-08-01</collDate>
+      <collDate cycle="P1" event="end" date="2025-03-14">2025-03-14</collDate>
+      <nation>Spain</nation>
+      <nation>Spain</nation>
+      <geogCover>Catalonia</geogCover>
+      <geogCover>Balearic Islands</geogCover>
+      <geoBndBox>
+        <westBL>-1.27</westBL>
+        <eastBL>4.64</eastBL>
+        <southBL>38.37</southBL>
+        <northBL>43.05</northBL>
+      </geoBndBox>
+      <anlyUnit>MediaUnit.StillImage</anlyUnit>
+      <anlyUnit>MediaUnit.Text</anlyUnit>
+      <universe>Tens of thousands of notarial charters written on parchment dating from the 13th to 15th centuries in Medieval Latin and Medieval Catalan.</universe>
+      <dataKind>xml transcriptions</dataKind>
+      <dataKind>digitized manuscripts</dataKind>
+      <dataKind>csv metadata file</dataKind>
+      <dataKind>pdf file</dataKind>
+    </sumDscr>
+    <notes>A derived version of the dataset for line-level handwritten text recognition is available on HuggingFace: &lt;a href="https://huggingface.co/datasets/BSC-CSSH/AMSMB-line-transcription" target="_blank" rel="noopener noreferrer">https://huggingface.co/datasets/BSC-CSSH/AMSMB-line-transcription&lt;/a>.  The derived version was created using parse-pagexml: &lt;a href="https://gitlab.bsc.es/cssh/releases/parse-pagexml" target="_blank" rel="noopener noreferrer">https://gitlab.bsc.es/cssh/releases/parse-pagexml&lt;/a>.</notes>
+  </stdyInfo>
+  <method>
+    <dataColl>
+      <dataCollector>Archival History research line at the Computational Social Sciences and Humanities Laboratory, Barcelona Supercomputing Center</dataCollector>
+      <sampProc>The 100 digitized manuscripts have been carefully selected by an expert medievalist and paleographer to represent---to the extent possible---the variation that is present in the original sources. They are written by different writers (at least 80 known hands, and several others unknown) across three centuries (from 1208 to 1499) and throughout the Catalan-speaking lands. Their contents are also very diverse, ranging from sales and inventories to last wills and marriage contracts, and up to 29 different document types. They are also diverse in terms of shape (with parchments displaying height-to-width ratios that range from 0.46 to 1.46), amount of text crammed into the parchments (between 8 and 106 lines), and line lengths (with average page lines ranging from 84 to 341 characters. They also display different stages of preservation, levels of brightness and contrast, as well as different types of deterioration that are common in parchments, such as holes, folds, stains, discoloured areas, and ink loss or fading.</sampProc>
+      <sources>
+        <srcOrig>Arxiu dels Marquesos de Santa Maria de Barberà: https://arxiumarquesosdebarbera.cat/</srcOrig>
+        <srcChar>Notarial charters written on parchment dating from the 13th to 15th centuries, carefully selected to represent the large variation that is present in the sources, encompassing at least 80 distinct hands, various document types (from sales and inventories to last wills and marriage contracts), and spanning three centuries; written primarily in Medieval Latin with fragments in Medieval Catalan, these manuscripts exhibit varying stages of preservation and degrees of deterioration.</srcChar>
+        <srcDocu>The digitized images have been provided by the Arxiu Municipal de Vilassar de Dalt (AMVD), through its agreement with the Arxiu dels Marquesos de Santa Maria de Barberà (AMSMB).</srcDocu>
+      </sources>
+    </dataColl>
+    <anlyInfo/>
+  </method>
+  <dataAccs>
+    <setAvail/>
+    <useStmt/>
+    <notes type="DVN:TOU" level="dv">&lt;a href="http://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0&lt;/a></notes>
+  </dataAccs>
+  <othrStdyMat>
+    <relPubl>
+      <citation>
+        <titlStmt>
+          <titl>Mariona Coll Ardanuy, Iban Berganzo-Besga, Ramon Sarobe, and Coral Cuadrada. 2025 (forthcoming). Evaluating Handwritten Text Recognition in Medieval Notarial Manuscripts: A New Dataset and Comprehensive Analysis. In International Conference on Document Analysis and Recognition</titl>
+        </titlStmt>
+        <biblCit>Mariona Coll Ardanuy, Iban Berganzo-Besga, Ramon Sarobe, and Coral Cuadrada. 2025 (forthcoming). Evaluating Handwritten Text Recognition in Medieval Notarial Manuscripts: A New Dataset and Comprehensive Analysis. In International Conference on Document Analysis and Recognition</biblCit>
+      </citation>
+    </relPubl>
+  </othrStdyMat>
+</stdyDscr>
+
+<!-- ================================================================== -->
+<!-- fileDscr: metadata.tab, then 3 charters x (image, transcription)   -->
+<!-- ================================================================== -->
+<fileDscr URI="https://dataverse.bsc.es/api/access/datafile/520">
+  <fileTxt ID="metadata.tab" mimeType="text/tab-separated-values">
+    <fileName>metadata.tab</fileName>
+    <fileCitation>
+      <titlStmt>
+        <titl>Metadata of the 100 charters, one row per charter</titl>
+      </titlStmt>
+    </fileCitation>
+    <dataFingerprint type="dataFile">
+      <digitalFingerprintValue>8f525cf7ffd09279961447c0d6cd233a</digitalFingerprintValue>
+      <algorithmSpecification>MD5</algorithmSpecification>
+    </dataFingerprint>
+    <dataFingerprint type="data">
+      <digitalFingerprintValue>UNF:6:U0b+M2+5lwgcyjBeeZQ5nQ==</digitalFingerprintValue>
+      <algorithmSpecification>UNF</algorithmSpecification>
+      <algorithmVersion>6</algorithmVersion>
+    </dataFingerprint>
+    <fileCont>One row per charter: its reference (the stem of its .jpg and .xml file names), machine learning split, year, holding archive, shelfmark, notary or scrivener, document type, material, and archive folder.</fileCont>
+    <dimensns>
+      <caseQnty>100</caseQnty>
+      <varQnty>9</varQnty>
+    </dimensns>
+    <fileType>text/tab-separated-values</fileType>
+  </fileTxt>
+  <notes type="provenance" subject="Ingest">Dataverse made this file by ingesting the deposited metadata.csv (text/csv, 8,067 bytes), which can still be downloaded in its original format.</notes>
+</fileDscr>
+
+<!-- AMSMB_1-1-17 -->
+<fileDscr URI="https://dataverse.bsc.es/api/access/datafile/882">
+  <fileTxt ID="AMSMB_1-1-17.jpg" mimeType="image/jpeg">
+    <fileName>AMSMB_1-1-17.jpg</fileName>
+    <fileCitation>
+      <titlStmt>
+        <titl>AMSMB_1-1-17: digitized image of the charter</titl>
+      </titlStmt>
+      <prodStmt>
+        <language typeOfLanguageCode="RFC5646" languageCode="la">Medieval Latin</language>
+        <language typeOfLanguageCode="Glottolog" languageCode="medi1250">Medieval Latin</language>
+        <language typeOfLanguageCode="RFC5646" languageCode="ca">Medieval Catalan</language>
+        <language typeOfLanguageCode="Glottolog" languageCode="oldc1251">Medieval Catalan</language>
+      </prodStmt>
+    </fileCitation>
+    <dataFingerprint type="dataFile">
+      <digitalFingerprintValue>6e4e390a618b6ee159bae0e198f6a56e</digitalFingerprintValue>
+      <algorithmSpecification>MD5</algorithmSpecification>
+    </dataFingerprint>
+    <fileCont>Digitized image of the parchment charter AMSMB_1-1-17. 3611 x 2838 pixels, 300 dpi, colour. The charter's metadata is the row with reference AMSMB_1-1-17 in metadata.tab.</fileCont>
+    <fileType>JPEG image (JFIF 1.01)</fileType>
+    <format vocab="EU Vocabularies: File Type"
+            vocabURI="http://publications.europa.eu/resource/authority/file-type"
+            vocabInstanceURI="http://publications.europa.eu/resource/authority/file-type/JPEG"
+            vocabInstanceCodeTerm="JPEG"
+            xml:lang="en">JPEG</format>
+  </fileTxt>
+  <notes type="provenance" subject="Image provenance">Converted from the archive's TIFF master (up to 650 MB) to JPEG with the Python PIL library by Mariona Coll Ardanuy (BSC). The TIFF masters come from the AMSMB's digitization campaign; they are held by the archive and are not part of the dataset.</notes>
+  <notes type="language" subject="Languages">Provisional: the dataset's languages are given for every file. The charters are mainly in Medieval Latin; Catalan appears in verbatim statements and in some document types, such as wills and marriage contracts (Datasheet, Languages). Which charters contain Catalan has not been checked. Medieval Catalan will be removed from the files of charters that are entirely in Medieval Latin.</notes>
+</fileDscr>
+<fileDscr URI="https://dataverse.bsc.es/api/access/datafile/835">
+  <fileTxt ID="AMSMB_1-1-17.xml" mimeType="text/xml">
+    <fileName>AMSMB_1-1-17.xml</fileName>
+    <fileCitation>
+      <titlStmt>
+        <titl>AMSMB_1-1-17: transcription of the charter (PageXML)</titl>
+      </titlStmt>
+      <rspStmt>
+        <AuthEnty agentIdentifier="https://orcid.org/0000-0003-2099-3567"
+                  typeOfAgentIdentifier="ORCID"
+                  isPersistentIdentifier="true">Sarobe, Ramon</AuthEnty>
+      </rspStmt>
+      <prodStmt>
+        <language typeOfLanguageCode="RFC5646" languageCode="la">Medieval Latin</language>
+        <language typeOfLanguageCode="Glottolog" languageCode="medi1250">Medieval Latin</language>
+        <language typeOfLanguageCode="RFC5646" languageCode="ca">Medieval Catalan</language>
+        <language typeOfLanguageCode="Glottolog" languageCode="oldc1251">Medieval Catalan</language>
+        <prodDate date="2025-02-06">2025-02-06</prodDate>
+        <software version="0.14.2">eScriptorium</software>
+      </prodStmt>
+    </fileCitation>
+    <dataFingerprint type="dataFile">
+      <digitalFingerprintValue>2612eb21421aeb1899d531aa8ee8c54e</digitalFingerprintValue>
+      <algorithmSpecification>MD5</algorithmSpecification>
+    </dataFingerprint>
+    <fileCont>Layout and line-level transcription of AMSMB_1-1-17.jpg: regions and lines with polygons, baselines, and semi-diplomatic text. The charter's metadata is the row with reference AMSMB_1-1-17 in metadata.tab.</fileCont>
+    <fileType charset="UTF-8">PAGE XML, 2019-07-15 schema (http://schema.primaresearch.org/PAGE/gts/pagecontent/2019-07-15)</fileType>
+    <format vocab="EU Vocabularies: File Type"
+            vocabURI="http://publications.europa.eu/resource/authority/file-type"
+            vocabInstanceURI="http://publications.europa.eu/resource/authority/file-type/XML"
+            vocabInstanceCodeTerm="XML"
+            xml:lang="en">XML</format>
+    <verStmt>
+      <version date="2025-02-17">Last change in eScriptorium</version>
+    </verStmt>
+  </fileTxt>
+  <fileDerivation sourceFiles="AMSMB_1-1-17.jpg"/>
+  <notes type="derivation" subject="Derivation">Transcribed from the JPEG image by Ramon Sarobe, an expert paleographer, in eScriptorium 0.14.2. Lines were detected automatically with Kraken's default blla segmentation model, then reviewed and corrected by hand, and the transcription was aligned with the image by hand. Exported from eScriptorium as PageXML (2019-07-15 schema). The commands and the number of manual steps are not recorded.</notes>
+  <notes type="language" subject="Languages">Provisional: the dataset's languages are given for every file. The charters are mainly in Medieval Latin; Catalan appears in verbatim statements and in some document types, such as wills and marriage contracts (Datasheet, Languages). Which charters contain Catalan has not been checked. Medieval Catalan will be removed from the files of charters that are entirely in Medieval Latin.</notes>
+</fileDscr>
+
+<!-- AMSMB_1-62-39 -->
+<fileDscr URI="https://dataverse.bsc.es/api/access/datafile/870">
+  <fileTxt ID="AMSMB_1-62-39.jpg" mimeType="image/jpeg">
+    <fileName>AMSMB_1-62-39.jpg</fileName>
+    <fileCitation>
+      <titlStmt>
+        <titl>AMSMB_1-62-39: digitized image of the charter</titl>
+      </titlStmt>
+      <prodStmt>
+        <language typeOfLanguageCode="RFC5646" languageCode="la">Medieval Latin</language>
+        <language typeOfLanguageCode="Glottolog" languageCode="medi1250">Medieval Latin</language>
+        <language typeOfLanguageCode="RFC5646" languageCode="ca">Medieval Catalan</language>
+        <language typeOfLanguageCode="Glottolog" languageCode="oldc1251">Medieval Catalan</language>
+      </prodStmt>
+    </fileCitation>
+    <dataFingerprint type="dataFile">
+      <digitalFingerprintValue>e6acd9fd712ab3b841f6e084df6481b4</digitalFingerprintValue>
+      <algorithmSpecification>MD5</algorithmSpecification>
+    </dataFingerprint>
+    <fileCont>Digitized image of the parchment charter AMSMB_1-62-39. 6450 x 3596 pixels, 300 dpi, colour. The charter's metadata is the row with reference AMSMB_1-62-39 in metadata.tab.</fileCont>
+    <fileType>JPEG image (JFIF 1.01)</fileType>
+    <format vocab="EU Vocabularies: File Type"
+            vocabURI="http://publications.europa.eu/resource/authority/file-type"
+            vocabInstanceURI="http://publications.europa.eu/resource/authority/file-type/JPEG"
+            vocabInstanceCodeTerm="JPEG"
+            xml:lang="en">JPEG</format>
+  </fileTxt>
+  <notes type="provenance" subject="Image provenance">Converted from the archive's TIFF master (up to 650 MB) to JPEG with the Python PIL library by Mariona Coll Ardanuy (BSC). The TIFF masters come from the AMSMB's digitization campaign; they are held by the archive and are not part of the dataset.</notes>
+  <notes type="language" subject="Languages">Provisional: the dataset's languages are given for every file. The charters are mainly in Medieval Latin; Catalan appears in verbatim statements and in some document types, such as wills and marriage contracts (Datasheet, Languages). Which charters contain Catalan has not been checked. Medieval Catalan will be removed from the files of charters that are entirely in Medieval Latin.</notes>
+</fileDscr>
+<fileDscr URI="https://dataverse.bsc.es/api/access/datafile/826">
+  <fileTxt ID="AMSMB_1-62-39.xml" mimeType="text/xml">
+    <fileName>AMSMB_1-62-39.xml</fileName>
+    <fileCitation>
+      <titlStmt>
+        <titl>AMSMB_1-62-39: transcription of the charter (PageXML)</titl>
+      </titlStmt>
+      <rspStmt>
+        <AuthEnty agentIdentifier="https://orcid.org/0000-0003-2099-3567"
+                  typeOfAgentIdentifier="ORCID"
+                  isPersistentIdentifier="true">Sarobe, Ramon</AuthEnty>
+      </rspStmt>
+      <prodStmt>
+        <language typeOfLanguageCode="RFC5646" languageCode="la">Medieval Latin</language>
+        <language typeOfLanguageCode="Glottolog" languageCode="medi1250">Medieval Latin</language>
+        <language typeOfLanguageCode="RFC5646" languageCode="ca">Medieval Catalan</language>
+        <language typeOfLanguageCode="Glottolog" languageCode="oldc1251">Medieval Catalan</language>
+        <prodDate date="2025-02-06">2025-02-06</prodDate>
+        <software version="0.14.2">eScriptorium</software>
+      </prodStmt>
+    </fileCitation>
+    <dataFingerprint type="dataFile">
+      <digitalFingerprintValue>baf0c3bacb0c6f5b28e46eb9b60f0d40</digitalFingerprintValue>
+      <algorithmSpecification>MD5</algorithmSpecification>
+    </dataFingerprint>
+    <fileCont>Layout and line-level transcription of AMSMB_1-62-39.jpg: regions and lines with polygons, baselines, and semi-diplomatic text. The charter's metadata is the row with reference AMSMB_1-62-39 in metadata.tab.</fileCont>
+    <fileType charset="UTF-8">PAGE XML, 2019-07-15 schema (http://schema.primaresearch.org/PAGE/gts/pagecontent/2019-07-15)</fileType>
+    <format vocab="EU Vocabularies: File Type"
+            vocabURI="http://publications.europa.eu/resource/authority/file-type"
+            vocabInstanceURI="http://publications.europa.eu/resource/authority/file-type/XML"
+            vocabInstanceCodeTerm="XML"
+            xml:lang="en">XML</format>
+    <verStmt>
+      <version date="2025-02-18">Last change in eScriptorium</version>
+    </verStmt>
+  </fileTxt>
+  <fileDerivation sourceFiles="AMSMB_1-62-39.jpg"/>
+  <notes type="derivation" subject="Derivation">Transcribed from the JPEG image by Ramon Sarobe, an expert paleographer, in eScriptorium 0.14.2. Lines were detected automatically with Kraken's default blla segmentation model, then reviewed and corrected by hand, and the transcription was aligned with the image by hand. Exported from eScriptorium as PageXML (2019-07-15 schema). The commands and the number of manual steps are not recorded.</notes>
+  <notes type="language" subject="Languages">Provisional: the dataset's languages are given for every file. The charters are mainly in Medieval Latin; Catalan appears in verbatim statements and in some document types, such as wills and marriage contracts (Datasheet, Languages). Which charters contain Catalan has not been checked. Medieval Catalan will be removed from the files of charters that are entirely in Medieval Latin.</notes>
+</fileDscr>
+
+<!-- AMSMB_1-3-100 -->
+<fileDscr URI="https://dataverse.bsc.es/api/access/datafile/889">
+  <fileTxt ID="AMSMB_1-3-100.jpg" mimeType="image/jpeg">
+    <fileName>AMSMB_1-3-100.jpg</fileName>
+    <fileCitation>
+      <titlStmt>
+        <titl>AMSMB_1-3-100: digitized image of the charter</titl>
+      </titlStmt>
+      <prodStmt>
+        <language typeOfLanguageCode="RFC5646" languageCode="la">Medieval Latin</language>
+        <language typeOfLanguageCode="Glottolog" languageCode="medi1250">Medieval Latin</language>
+        <language typeOfLanguageCode="RFC5646" languageCode="ca">Medieval Catalan</language>
+        <language typeOfLanguageCode="Glottolog" languageCode="oldc1251">Medieval Catalan</language>
+      </prodStmt>
+    </fileCitation>
+    <dataFingerprint type="dataFile">
+      <digitalFingerprintValue>2493694c751e68e3a48c64aa15fbc2f0</digitalFingerprintValue>
+      <algorithmSpecification>MD5</algorithmSpecification>
+    </dataFingerprint>
+    <fileCont>Digitized image of the parchment charter AMSMB_1-3-100. 3042 x 1517 pixels, 300 dpi, colour. The charter's metadata is the row with reference AMSMB_1-3-100 in metadata.tab.</fileCont>
+    <fileType>JPEG image (JFIF 1.01)</fileType>
+    <format vocab="EU Vocabularies: File Type"
+            vocabURI="http://publications.europa.eu/resource/authority/file-type"
+            vocabInstanceURI="http://publications.europa.eu/resource/authority/file-type/JPEG"
+            vocabInstanceCodeTerm="JPEG"
+            xml:lang="en">JPEG</format>
+  </fileTxt>
+  <notes type="provenance" subject="Image provenance">Converted from the archive's TIFF master (up to 650 MB) to JPEG with the Python PIL library by Mariona Coll Ardanuy (BSC). The TIFF masters come from the AMSMB's digitization campaign; they are held by the archive and are not part of the dataset.</notes>
+  <notes type="language" subject="Languages">Provisional: the dataset's languages are given for every file. The charters are mainly in Medieval Latin; Catalan appears in verbatim statements and in some document types, such as wills and marriage contracts (Datasheet, Languages). Which charters contain Catalan has not been checked. Medieval Catalan will be removed from the files of charters that are entirely in Medieval Latin.</notes>
+</fileDscr>
+<fileDscr URI="https://dataverse.bsc.es/api/access/datafile/821">
+  <fileTxt ID="AMSMB_1-3-100.xml" mimeType="text/xml">
+    <fileName>AMSMB_1-3-100.xml</fileName>
+    <fileCitation>
+      <titlStmt>
+        <titl>AMSMB_1-3-100: transcription of the charter (PageXML)</titl>
+      </titlStmt>
+      <rspStmt>
+        <AuthEnty agentIdentifier="https://orcid.org/0000-0003-2099-3567"
+                  typeOfAgentIdentifier="ORCID"
+                  isPersistentIdentifier="true">Sarobe, Ramon</AuthEnty>
+      </rspStmt>
+      <prodStmt>
+        <language typeOfLanguageCode="RFC5646" languageCode="la">Medieval Latin</language>
+        <language typeOfLanguageCode="Glottolog" languageCode="medi1250">Medieval Latin</language>
+        <language typeOfLanguageCode="RFC5646" languageCode="ca">Medieval Catalan</language>
+        <language typeOfLanguageCode="Glottolog" languageCode="oldc1251">Medieval Catalan</language>
+        <prodDate date="2025-02-06">2025-02-06</prodDate>
+        <software version="0.14.2">eScriptorium</software>
+      </prodStmt>
+    </fileCitation>
+    <dataFingerprint type="dataFile">
+      <digitalFingerprintValue>de545aacc4cbda72e638503184b8d2d2</digitalFingerprintValue>
+      <algorithmSpecification>MD5</algorithmSpecification>
+    </dataFingerprint>
+    <fileCont>Layout and line-level transcription of AMSMB_1-3-100.jpg: regions and lines with polygons, baselines, and semi-diplomatic text. The charter's metadata is the row with reference AMSMB_1-3-100 in metadata.tab.</fileCont>
+    <fileType charset="UTF-8">PAGE XML, 2019-07-15 schema (http://schema.primaresearch.org/PAGE/gts/pagecontent/2019-07-15)</fileType>
+    <format vocab="EU Vocabularies: File Type"
+            vocabURI="http://publications.europa.eu/resource/authority/file-type"
+            vocabInstanceURI="http://publications.europa.eu/resource/authority/file-type/XML"
+            vocabInstanceCodeTerm="XML"
+            xml:lang="en">XML</format>
+    <verStmt>
+      <version date="2025-02-17">Last change in eScriptorium</version>
+    </verStmt>
+  </fileTxt>
+  <fileDerivation sourceFiles="AMSMB_1-3-100.jpg"/>
+  <notes type="derivation" subject="Derivation">Transcribed from the JPEG image by Ramon Sarobe, an expert paleographer, in eScriptorium 0.14.2. Lines were detected automatically with Kraken's default blla segmentation model, then reviewed and corrected by hand, and the transcription was aligned with the image by hand. Exported from eScriptorium as PageXML (2019-07-15 schema). The commands and the number of manual steps are not recorded.</notes>
+  <notes type="language" subject="Languages">Provisional: the dataset's languages are given for every file. The charters are mainly in Medieval Latin; Catalan appears in verbatim statements and in some document types, such as wills and marriage contracts (Datasheet, Languages). Which charters contain Catalan has not been checked. Medieval Catalan will be removed from the files of charters that are entirely in Medieval Latin.</notes>
+</fileDscr>
+
+<!-- ================================================================== -->
+<!-- dataDscr: the 9 variables of metadata.tab, with concepts (task 1) -->
+<!-- ================================================================== -->
+<dataDscr>
+  <var ID="v29" name="reference" intrvl="discrete">
+    <location fileid="metadata.tab"/>
+    <labl level="variable">reference</labl>
+    <txt>Identifier of the charter within the dataset, formed as the archive acronym and the shelfmark joined by an underscore (e.g. AMSMB_1-1-17). Also the file name stem of the charter's JPEG image and PageXML transcription.</txt>
+    <concept vocab="DCMI Metadata Terms"
+             vocabURI="http://purl.org/dc/terms/"
+             vocabInstanceURI="http://purl.org/dc/terms/identifier"
+             vocabInstanceCodeTerm="identifier"
+             xml:lang="en">Identifier</concept>
+    <varFormat type="character"/>
+    <notes subject="Universal Numeric Fingerprint" level="variable" type="Dataverse:UNF">UNF:6:WuUa6WCKB/HY7SC9Q5LooQ==</notes>
+  </var>
+  <var ID="v35" name="split" intrvl="discrete">
+    <location fileid="metadata.tab"/>
+    <labl level="variable">split</labl>
+    <txt>The partition of the dataset to which a charter belongs for training, validating, and testing HTR models. Partitioning was done at the document level to minimise lines by the same hand across splits.</txt>
+    <catgry>
+      <catValu>train</catValu>
+      <labl>Training set (60 charters, 2067 lines)</labl>
+      <txt>Wikidata: training set, http://www.wikidata.org/entity/Q3997298</txt>
+      <catStat type="freq">60</catStat>
+    </catgry>
+    <catgry>
+      <catValu>validation</catValu>
+      <labl>Validation set (20 charters, 661 lines)</labl>
+      <catStat type="freq">20</catStat>
+    </catgry>
+    <catgry>
+      <catValu>test</catValu>
+      <labl>Test set (20 charters, 641 lines)</labl>
+      <catStat type="freq">20</catStat>
+    </catgry>
+    <concept vocab="Wikidata"
+             vocabURI="http://www.wikidata.org/"
+             vocabInstanceURI="http://www.wikidata.org/entity/Q3985153"
+             vocabInstanceCodeTerm="Q3985153"
+             xml:lang="en">training, validation, and test data sets</concept>
+    <varFormat type="character"/>
+    <notes subject="Universal Numeric Fingerprint" level="variable" type="Dataverse:UNF">UNF:6:qq8D5mp86YDFusSSew0fVg==</notes>
+  </var>
+  <var ID="v30" name="date" intrvl="discrete">
+    <location fileid="metadata.tab"/>
+    <labl level="variable">date</labl>
+    <sumStat type="vald">100.0</sumStat>
+    <sumStat type="stdev">81.00586024442549</sumStat>
+    <sumStat type="medn">1316.5</sumStat>
+    <sumStat type="mean">1337.49</sumStat>
+    <sumStat type="min">1208.0</sumStat>
+    <sumStat type="mode">.</sumStat>
+    <sumStat type="max">1499.0</sumStat>
+    <sumStat type="invd">0.0</sumStat>
+    <txt>Year in which the original charter was written (1208 to 1499). It dates the charter, not its image or transcription.</txt>
+    <concept vocab="DCMI Metadata Terms"
+             vocabURI="http://purl.org/dc/terms/"
+             vocabInstanceURI="http://purl.org/dc/terms/created"
+             vocabInstanceCodeTerm="created"
+             xml:lang="en">Date Created</concept>
+    <varFormat type="numeric" schema="ISO" category="other" otherCategory="GYear"
+               URI="http://rdf-vocabulary.ddialliance.org/cv/DateType/1.1.2/08a1af4"/>
+    <notes subject="Universal Numeric Fingerprint" level="variable" type="Dataverse:UNF">UNF:6:wL1TxNPharmrb9WQBWjfHg==</notes>
+  </var>
+  <var ID="v33" name="archive" intrvl="discrete">
+    <location fileid="metadata.tab"/>
+    <labl level="variable">archive</labl>
+    <txt>Archive institution that holds the physical charter and made it available for digitization.</txt>
+    <catgry>
+      <catValu>AMSMB</catValu>
+      <labl>Archive of the Marquises of Santa Maria de Barberà (Vilassar de Dalt, Catalonia)</labl>
+      <txt>Wikidata: http://www.wikidata.org/entity/Q117227139</txt>
+      <catStat type="freq">100</catStat>
+    </catgry>
+    <concept vocab="Records in Contexts Ontology (RiC-O)"
+             vocabURI="https://www.ica.org/standards/RiC/ontology"
+             vocabVersionID="1.1"
+             vocabAgencyName="International Council on Archives"
+             vocabInstanceURI="https://www.ica.org/standards/RiC/ontology#hasOrHadHolder"
+             vocabInstanceCodeTerm="hasOrHadHolder"
+             xml:lang="en">has or had holder</concept>
+    <varFormat type="character"/>
+    <notes subject="Universal Numeric Fingerprint" level="variable" type="Dataverse:UNF">UNF:6:9TNf4xCEOzpOF2AdhbfjTg==</notes>
+  </var>
+  <var ID="v34" name="signature" intrvl="discrete">
+    <location fileid="metadata.tab"/>
+    <labl level="variable">signature</labl>
+    <txt>Shelfmark (signatura topogràfica) of the charter: the local identifier assigned by the AMSMB archive, unique within that archive. Hyphen-separated alphanumeric code (e.g. 1-1-17, C1-F1-09).</txt>
+    <concept vocab="Records in Contexts Ontology (RiC-O)"
+             vocabURI="https://www.ica.org/standards/RiC/ontology"
+             vocabVersionID="1.1"
+             vocabAgencyName="International Council on Archives"
+             vocabInstanceURI="https://www.ica.org/standards/RiC/ontology#identifier"
+             vocabInstanceCodeTerm="identifier"
+             xml:lang="en">identifier</concept>
+    <concept vocab="Getty Art &amp; Architecture Thesaurus (AAT)"
+             vocabURI="http://vocab.getty.edu/aat/"
+             vocabAgencyName="Getty Research Institute"
+             vocabInstanceURI="http://vocab.getty.edu/aat/300404704"
+             vocabInstanceCodeTerm="300404704"
+             xml:lang="en">shelf marks</concept>
+    <varFormat type="character"/>
+    <notes subject="Universal Numeric Fingerprint" level="variable" type="Dataverse:UNF">UNF:6:1T6+m9G28jn89TTCDeXg8g==</notes>
+    <notes type="dataQuality" subject="Known inconsistency">The row with reference AMSMB_1-1-17 has signature 1-1-7, while the datasheet and the file names use 1-1-17. It is the only such mismatch in the 100 rows and is left as published.</notes>
+  </var>
+  <var ID="v31" name="scrivener/notary" intrvl="discrete">
+    <location fileid="metadata.tab"/>
+    <labl level="variable">scrivener/notary</labl>
+    <txt>Name of the notary or scrivener who wrote and authenticated the charter, attested by their Signum and subscription formula. Names are transcribed as they appear in the manuscript; spelling variants are not normalized.</txt>
+    <catgry missing="Y">
+      <catValu>s.n.</catValu>
+      <labl>sine nomine: notary or scrivener unknown</labl>
+      <txt>Wikidata: http://www.wikidata.org/entity/Q257086</txt>
+      <catStat type="freq">8</catStat>
+    </catgry>
+    <concept vocab="DCMI Metadata Terms"
+             vocabURI="http://purl.org/dc/terms/"
+             vocabInstanceURI="http://purl.org/dc/terms/creator"
+             vocabInstanceCodeTerm="creator"
+             xml:lang="en">Creator</concept>
+    <varFormat type="character"/>
+    <notes subject="Universal Numeric Fingerprint" level="variable" type="Dataverse:UNF">UNF:6:u8eF9oelAfboiX/Av87vJA==</notes>
+  </var>
+  <var ID="v28" name="type" intrvl="discrete">
+    <location fileid="metadata.tab"/>
+    <labl level="variable">type</labl>
+    <txt>Legal nature of the act recorded in the charter, in Catalan, as classified by Ramon Sarobe following medieval diplomatic typology. Each value links to a term of the Vocabulaire international de la diplomatique (VID); the matches are to be validated by the specialists.</txt>
+
+    <catgry>
+      <catValu>Venda</catValu>
+      <labl xml:lang="ca">Venda</labl>
+      <txt>VID: vente, http://www.cei.lmu.de/VID/#VID_484. Match: good.</txt>
+      <catStat type="freq">29</catStat>
+    </catgry>
+    <catgry>
+      <catValu>Establiment</catValu>
+      <labl xml:lang="ca">Establiment</labl>
+      <txt>VID: concession en emphythéose, http://www.cei.lmu.de/VID/#VID_450. Match: good.</txt>
+      <catStat type="freq">20</catStat>
+    </catgry>
+    <catgry>
+      <catValu>Donació</catValu>
+      <labl xml:lang="ca">Donació</labl>
+      <txt>VID: donation, http://www.cei.lmu.de/VID/#VID_425. Match: good.</txt>
+      <catStat type="freq">8</catStat>
+    </catgry>
+    <catgry>
+      <catValu>Testament</catValu>
+      <labl xml:lang="ca">Testament</labl>
+      <txt>VID: testament, http://www.cei.lmu.de/VID/#VID_428. Match: good.</txt>
+      <catStat type="freq">5</catStat>
+    </catgry>
+    <catgry>
+      <catValu>Confirmació</catValu>
+      <labl xml:lang="ca">Confirmació</labl>
+      <txt>VID: confirmation, http://www.cei.lmu.de/VID/#VID_51. Match: uncertain. To be confirmed by the specialists.</txt>
+      <catStat type="freq">3</catStat>
+    </catgry>
+    <catgry>
+      <catValu>Definició</catValu>
+      <labl xml:lang="ca">Definició</labl>
+      <txt>VID: no matching term found. To be reviewed by the specialists.</txt>
+      <catStat type="freq">3</catStat>
+    </catgry>
+    <catgry>
+      <catValu>Infeudació</catValu>
+      <labl xml:lang="ca">Infeudació</labl>
+      <txt>VID: concession en fief, http://www.cei.lmu.de/VID/#VID_470. Match: good.</txt>
+      <catStat type="freq">2</catStat>
+    </catgry>
+    <catgry>
+      <catValu>Homenatge</catValu>
+      <labl xml:lang="ca">Homenatge</labl>
+      <txt>VID: serment de fidélité, hommage, http://www.cei.lmu.de/VID/#VID_474. Match: good.</txt>
+      <catStat type="freq">2</catStat>
+    </catgry>
+    <catgry>
+      <catValu>Jurament</catValu>
+      <labl xml:lang="ca">Jurament</labl>
+      <txt>VID: serment de fidélité, http://www.cei.lmu.de/VID/#VID_474. Match: uncertain. To be confirmed by the specialists.</txt>
+      <catStat type="freq">2</catStat>
+    </catgry>
+    <catgry>
+      <catValu>Àpoca dotal</catValu>
+      <labl xml:lang="ca">Àpoca dotal</labl>
+      <txt>VID: quittance, http://www.cei.lmu.de/VID/#VID_487. Match: broader term. To be confirmed by the specialists.</txt>
+      <catStat type="freq">2</catStat>
+    </catgry>
+    <catgry>
+      <catValu>Dot</catValu>
+      <labl xml:lang="ca">Dot</labl>
+      <txt>VID: dot, http://www.cei.lmu.de/VID/#VID_439. Match: good.</txt>
+      <catStat type="freq">2</catStat>
+    </catgry>
+    <catgry>
+      <catValu>Absolució</catValu>
+      <labl xml:lang="ca">Absolució</labl>
+      <txt>VID: no matching term found. To be reviewed by the specialists.</txt>
+      <catStat type="freq">2</catStat>
+    </catgry>
+    <catgry>
+      <catValu>Àpoca</catValu>
+      <labl xml:lang="ca">Àpoca</labl>
+      <txt>VID: quittance, http://www.cei.lmu.de/VID/#VID_487. Match: good.</txt>
+      <catStat type="freq">2</catStat>
+    </catgry>
+    <catgry>
+      <catValu>Concòrdia</catValu>
+      <labl xml:lang="ca">Concòrdia</labl>
+      <txt>VID: no matching term found. To be reviewed by the specialists.</txt>
+      <catStat type="freq">2</catStat>
+    </catgry>
+    <catgry>
+      <catValu>Reconeixement</catValu>
+      <labl xml:lang="ca">Reconeixement</labl>
+      <txt>VID: reconnaissance, http://www.cei.lmu.de/VID/#VID_463. Match: good.</txt>
+      <catStat type="freq">2</catStat>
+    </catgry>
+    <catgry>
+      <catValu>Permuta</catValu>
+      <labl xml:lang="ca">Permuta</labl>
+      <txt>VID: acte d'échange, http://www.cei.lmu.de/VID/#VID_486. Match: good.</txt>
+      <catStat type="freq">1</catStat>
+    </catgry>
+    <catgry>
+      <catValu>Afranquiment</catValu>
+      <labl xml:lang="ca">Afranquiment</labl>
+      <txt>VID: no matching term found. To be reviewed by the specialists.</txt>
+      <catStat type="freq">1</catStat>
+    </catgry>
+    <catgry>
+      <catValu>Donació entre vius</catValu>
+      <labl xml:lang="ca">Donació entre vius</labl>
+      <txt>VID: donation, http://www.cei.lmu.de/VID/#VID_425. Match: broader term. To be confirmed by the specialists.</txt>
+      <catStat type="freq">1</catStat>
+    </catgry>
+    <catgry>
+      <catValu>Comunitat de béns</catValu>
+      <labl xml:lang="ca">Comunitat de béns</labl>
+      <txt>VID: no matching term found. To be reviewed by the specialists.</txt>
+      <catStat type="freq">1</catStat>
+    </catgry>
+    <catgry>
+      <catValu>Capítols matrimonials</catValu>
+      <labl xml:lang="ca">Capítols matrimonials</labl>
+      <txt>VID: contrat de mariage, http://www.cei.lmu.de/VID/#VID_439a. Match: good.</txt>
+      <catStat type="freq">1</catStat>
+    </catgry>
+    <catgry>
+      <catValu>Sentència arbitral</catValu>
+      <labl xml:lang="ca">Sentència arbitral</labl>
+      <txt>VID: no matching term found. To be reviewed by the specialists.</txt>
+      <catStat type="freq">1</catStat>
+    </catgry>
+    <catgry>
+      <catValu>Sentència</catValu>
+      <labl xml:lang="ca">Sentència</labl>
+      <txt>VID: notice de plaid, http://www.cei.lmu.de/VID/#VID_389. Match: uncertain. To be confirmed by the specialists.</txt>
+      <catStat type="freq">1</catStat>
+    </catgry>
+    <catgry>
+      <catValu>Inventari</catValu>
+      <labl xml:lang="ca">Inventari</labl>
+      <txt>VID: no matching term found. To be reviewed by the specialists.</txt>
+      <catStat type="freq">1</catStat>
+    </catgry>
+    <catgry>
+      <catValu>Clàusula testamentària</catValu>
+      <labl xml:lang="ca">Clàusula testamentària</labl>
+      <txt>VID: testament, http://www.cei.lmu.de/VID/#VID_428. Match: broader term. To be confirmed by the specialists.</txt>
+      <catStat type="freq">1</catStat>
+    </catgry>
+    <catgry>
+      <catValu>Promesa</catValu>
+      <labl xml:lang="ca">Promesa</labl>
+      <txt>VID: no matching term found. To be reviewed by the specialists.</txt>
+      <catStat type="freq">1</catStat>
+    </catgry>
+    <catgry>
+      <catValu>Reducció de cens</catValu>
+      <labl xml:lang="ca">Reducció de cens</labl>
+      <txt>VID: cens, http://www.cei.lmu.de/VID/#VID_461a. Match: broader term. To be confirmed by the specialists.</txt>
+      <catStat type="freq">1</catStat>
+    </catgry>
+    <catgry>
+      <catValu>Poders</catValu>
+      <labl xml:lang="ca">Poders</labl>
+      <txt>VID: no matching term found. To be reviewed by the specialists.</txt>
+      <catStat type="freq">1</catStat>
+    </catgry>
+    <catgry>
+      <catValu>Esponsalici</catValu>
+      <labl xml:lang="ca">Esponsalici</labl>
+      <txt>VID: douaire, http://www.cei.lmu.de/VID/#VID_441. Match: good.</txt>
+      <catStat type="freq">1</catStat>
+    </catgry>
+    <catgry>
+      <catValu>Institució d'aniversari</catValu>
+      <labl xml:lang="ca">Institució d'aniversari</labl>
+      <txt>VID: fondation d'anniversaire, http://www.cei.lmu.de/VID/#VID_437. Match: good.</txt>
+      <catStat type="freq">1</catStat>
+    </catgry>
+    <concept vocab="Vocabulaire international de la diplomatique (VID)"
+             vocabURI="http://www.cei.lmu.de/VID/"
+             vocabAgencyName="Commission Internationale de Diplomatique"
+             vocabInstanceURI="http://www.cei.lmu.de/VID/#VID_424"
+             vocabInstanceCodeTerm="VID_424"
+             xml:lang="fr">nature juridique des actes</concept>
+    <concept vocab="Vocabulaire international de la diplomatique (VID)"
+             vocabURI="http://www.cei.lmu.de/VID/"
+             vocabAgencyName="Commission Internationale de Diplomatique"
+             vocabInstanceURI="http://www.cei.lmu.de/VID/#VID_424"
+             vocabInstanceCodeTerm="VID_424"
+             xml:lang="es">naturaleza jurídica de los documentos</concept>
+    <varFormat type="character"/>
+    <notes subject="Universal Numeric Fingerprint" level="variable" type="Dataverse:UNF">UNF:6:DA71vPZ7DhzvQ9X5kdjSeA==</notes>
+  </var>
+  <var ID="v36" name="material" intrvl="discrete">
+    <location fileid="metadata.tab"/>
+    <labl level="variable">material</labl>
+    <txt>Material on which the charter is written. All charters in this dataset are on parchment, the formal copies delivered to clients; the notaries' paper drafts (protocols) are not included.</txt>
+    <catgry>
+      <catValu>parchment</catValu>
+      <labl>parchment</labl>
+      <txt>Animal skin processed for writing. Wikidata: http://www.wikidata.org/entity/Q226697</txt>
+      <catStat type="freq">100</catStat>
+    </catgry>
+    <concept vocab="DCMI Metadata Terms"
+             vocabURI="http://purl.org/dc/terms/"
+             vocabInstanceURI="http://purl.org/dc/terms/medium"
+             vocabInstanceCodeTerm="medium"
+             xml:lang="en">Medium</concept>
+    <varFormat type="character"/>
+    <notes subject="Universal Numeric Fingerprint" level="variable" type="Dataverse:UNF">UNF:6:MWMBAb9OQslPCYpApw0EzA==</notes>
+  </var>
+  <var ID="v32" name="folder" intrvl="discrete">
+    <location fileid="metadata.tab"/>
+    <labl level="variable">folder</labl>
+    <txt>Folder in which the physical charter is stored in the AMSMB archive: an alphanumeric code assigned by the archive (e.g. F1, C1).</txt>
+    <concept vocab="Records in Contexts Ontology (RiC-O)"
+             vocabURI="https://www.ica.org/standards/RiC/ontology"
+             vocabVersionID="1.1"
+             vocabAgencyName="International Council on Archives"
+             vocabInstanceURI="https://www.ica.org/standards/RiC/ontology#identifier"
+             vocabInstanceCodeTerm="identifier"
+             xml:lang="en">identifier</concept>
+    <concept vocab="Getty Art &amp; Architecture Thesaurus (AAT)"
+             vocabURI="http://vocab.getty.edu/aat/"
+             vocabAgencyName="Getty Research Institute"
+             vocabInstanceURI="http://vocab.getty.edu/aat/300404704"
+             vocabInstanceCodeTerm="300404704"
+             xml:lang="en">shelf marks</concept>
+    <varFormat type="character"/>
+    <notes subject="Universal Numeric Fingerprint" level="variable" type="Dataverse:UNF">UNF:6:I26Elk8AB7iY4R8DZC1sEw==</notes>
+  </var>
+</dataDscr>
+
+<!-- ================================================================== -->
+<!-- otherMat: the datasheet                                            -->
+<!-- ================================================================== -->
+<otherMat level="study" URI="https://dataverse.bsc.es/api/access/datafile/1034">
+  <typeOfOtherMaterial vocab="DCMI Type Vocabulary"
+                       vocabURI="http://purl.org/dc/dcmitype/"
+                       vocabInstanceURI="http://purl.org/dc/dcmitype/Text"
+                       vocabInstanceCodeTerm="Text"
+                       xml:lang="en">Text</typeOfOtherMaterial>
+  <labl>Datasheet.pdf</labl>
+  <txt>Datasheet for the AMSMB HTR Dataset (PDF, 5 pages), following the "Datasheet for Digital Cultural Heritage Datasets" template proposed in Alkemade et al. (2023). It documents the full dataset, including the data fields of metadata.tab, the languages, the preprocessing of the images, the annotation process, and the transcription conventions.</txt>
+  <notes level="file" type="DATAVERSE:CONTENTTYPE" subject="Content/MIME Type">application/pdf</notes>
+  <notes level="file" type="checksum" subject="MD5">76e5087e90d32868da9ab2396728b1b8</notes>
+  <citation>
+    <titlStmt>
+      <titl>Datasheet for the AMSMB HTR Dataset</titl>
+    </titlStmt>
+    <rspStmt>
+      <AuthEnty affiliation="Barcelona Supercomputing Center (BSC)">Computational Archival History Research Line, Computational Social Sciences and Humanities Laboratory</AuthEnty>
+    </rspStmt>
+  </citation>
+</otherMat>
+
+</codeBook>
