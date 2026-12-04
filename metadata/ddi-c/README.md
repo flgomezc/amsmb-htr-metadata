@@ -129,4 +129,5 @@ Validate each output against the 2.6 XSD. The XSD imports `xml.xsd`, `ddi-xhtml1
 - `01_concept.md`: task 1 working notes. For each variable, it gives the original description, the concepts chosen, and a draft of the XML.
 - `02_file_description.md`: task 2 working notes, with the decisions and an example `fileDscr` for an image and a transcription.
 - `20261203_dataverse-export_original_ddi-codebook_v2_5.xml`: the original DDI-Codebook 2.5 export from BSC Dataverse, downloaded on 2026-12-03. Don't edit it.
+- `20261203_dataverse-export_beauty_ddi-codebook_v2_5.xml`: the same export, indented with line breaks so it can be read. Its XML content is identical to the original; only whitespace differs.
 - Edited versions, added as the tasks progress. Name them after the original, with the task and the target version, for example `20261203_task1-concepts_ddi-codebook_v2_6.xml`.
