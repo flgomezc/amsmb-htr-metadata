@@ -70,7 +70,7 @@ Describe the images and transcriptions as data files, each with its own `fileDsc
 - **File format:** `fileTxt/format` takes a controlled vocabulary, and the XSD's own example uses the EU Vocabularies file-type authority (`http://publications.europa.eu/resource/authority/file-type`). For the XML files, a format entry can also name the PageXML 2019-07-15 schema.
 - **File type and character set:** use `fileTxt/fileType/@charset`, for example `UTF-8` for the XML files.
 - **Language:** `fileTxt` has no language element of its own. The `language` element is only allowed in `prodStmt`, so the path is `fileTxt/fileCitation/prodStmt/language`, with `typeOfLanguageCode="RFC5646"` and a `languageCode`. `xml:lang` would not work here, because it gives the language of the metadata text, not of the file.
-  - The transcriptions are Medieval Latin, with some Medieval Catalan. RFC 5646 has `la` and `ca`, but no code for the medieval varieties, so the element text should say "Medieval Latin" and "Medieval Catalan".
+  - The transcriptions are Medieval Latin, with some Medieval Catalan. RFC 5646 has `la` and `ca`, but no code for the medieval varieties, so each language is also given with its Glottolog code (`medi1250`, `oldc1251`). See `02_file_description.md`.
 - **Content:** `fileTxt/fileCont` gives a free-text description of the file's contents.
 - **Checksums:** `fileTxt/dataFingerprint` could carry the checksums that Dataverse already computes.
 - **Dates of the transcriptions:** each PageXML file has `Metadata/Created` and `Metadata/LastChange`, written by eScriptorium. They range from 2024-12-10 to 2025-02-27 across the 100 files. Those dates belong to the file, not to the charter, whose year is the `date` column in `metadata.tab`. Candidates for where to put them:
@@ -127,5 +127,6 @@ Validate each output against the 2.6 XSD. The XSD imports `xml.xsd`, `ddi-xhtml1
 
 - `README.md`: this plan.
 - `01_concept.md`: task 1 working notes. For each variable, it gives the original description, the concepts chosen, and a draft of the XML.
+- `02_file_description.md`: task 2 working notes, with the decisions and an example `fileDscr` for an image and a transcription.
 - `20261203_dataverse-export_original_ddi-codebook_v2_5.xml`: the original DDI-Codebook 2.5 export from BSC Dataverse, downloaded on 2026-12-03. Don't edit it.
 - Edited versions, added as the tasks progress. Name them after the original, with the task and the target version, for example `20261203_task1-concepts_ddi-codebook_v2_6.xml`.
