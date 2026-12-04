@@ -1,6 +1,8 @@
 # Task 2: file descriptions for the images and transcriptions
 
-Working notes for task 2 of the [plan](README.md): describe the 100 page images (`.jpg`) and the 100 PageXML transcriptions (`.xml`) as data files, each with its own `fileDscr`.
+Working notes for task 2 of the [plan](README.md): describe the page images (`.jpg`) and the PageXML transcriptions (`.xml`) as data files, each with its own `fileDscr`.
+
+**Scope:** for now, only the 3 charters in `data/sample/` (6 files), to learn how to build the description. Once it is validated, the same pattern will be applied to the other 97 charters (194 files).
 
 Sources:
 
@@ -38,7 +40,9 @@ fileDscr          @ID, @URI
 │   │       ├── language         0..n, @typeOfLanguageCode, @languageCode
 │   │       ├── prodDate         @date
 │   │       └── software
-│   ├── dataFingerprint
+│   ├── dataFingerprint          @type (data | dataFile)
+│   │   ├── digitalFingerprintValue
+│   │   └── algorithmSpecification
 │   ├── fileCont
 │   ├── fileType                 @charset
 │   ├── format                   controlled vocabulary, same attributes as concept
@@ -53,9 +57,27 @@ fileDscr          @ID, @URI
 - **MIME types:** `image/jpeg` and `text/xml`, as recorded by Dataverse. RFC 7303 recommends `application/xml`, but the two are otherwise equivalent; `text/xml` keeps the codebook consistent with what Dataverse serves.
 - **Format:** `format` uses the EU Vocabularies file-type authority, as in the XSD's own example. The terms `JPEG` and `XML` exist (checked 2026-12-03). The XSD's example misspells the attributes (`vocabINstanceURI`, `vocabIntanceCodeTerm`), so don't copy them from it.
 - **Titles:** "digitized image of the charter" and "transcription of the charter (PageXML)". The charters are single sheets, so "page" (PageXML's term) would be misleading.
-- **Image size:** DDI-C has no element for pixel dimensions, so they go in `fileCont` as text.
+- **Image size:** DDI-C has no element for pixel dimensions (`dimensns` counts cases and variables), so the width, height, and resolution go in the image's `fileCont` as text.
 - **Transcription dates:** `prodDate` is PageXML `Metadata/Created`, and `verStmt/version/@date` is `Metadata/LastChange`.
-- **Not included yet: checksums.** The export has no file checksums. `dataFingerprint` would need the MD5s from the Dataverse API.
+- **Checksums:** `dataFingerprint` with `type="dataFile"` (a checksum of the whole file, not of the data values), the MD5 as `digitalFingerprintValue`, and `MD5` as `algorithmSpecification`. MD5 is also Dataverse's default checksum.
+  - The MD5s were computed from the local files with `md5sum`.
+  - **Checked against Dataverse (2026-12-04):** all 6 MD5s and file sizes match the checksums in the Dataverse native API (`GET /api/datasets/:persistentId/?persistentId=perma:BSC/0VB0MC`, dataset version 1.1). The response is saved in this folder as `dataset.json`. It was fetched from a local machine, because the API can't be reached from the MareNostrum 5 login nodes. The sample files are exact copies of the published ones.
+
+## The sample files
+
+From the Dataverse export (ID, URI, MIME type), the JPEG headers (`file`), the PageXML `Metadata`, and `md5sum`. The width and height in each PageXML `Page` match its JPEG.
+
+| Charter | Split | File | Dataverse ID | MIME type | Size (pixels) | Resolution | Created | Last change | MD5 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `AMSMB_1-1-17` | train | `.jpg` | `f882` | `image/jpeg` | 3611 x 2838 | 300 dpi | | | `6e4e390a618b6ee159bae0e198f6a56e` |
+| | | `.xml` | `f835` | `text/xml` | | | 2025-02-06 | 2025-02-17 | `2612eb21421aeb1899d531aa8ee8c54e` |
+| `AMSMB_1-62-39` | validation | `.jpg` | `f870` | `image/jpeg` | 6450 x 3596 | 300 dpi | | | `e6acd9fd712ab3b841f6e084df6481b4` |
+| | | `.xml` | `f826` | `text/xml` | | | 2025-02-06 | 2025-02-18 | `baf0c3bacb0c6f5b28e46eb9b60f0d40` |
+| `AMSMB_1-3-100` | test | `.jpg` | `f889` | `image/jpeg` | 3042 x 1517 | 300 dpi | | | `2493694c751e68e3a48c64aa15fbc2f0` |
+| | | `.xml` | `f821` | `text/xml` | | | 2025-02-06 | 2025-02-17 | `de545aacc4cbda72e638503184b8d2d2` |
+
+- **URI:** `https://dataverse.bsc.es/api/access/datafile/<number>`, for example `.../datafile/882` for `f882`.
+- **All images:** JPEG (JFIF 1.01), 3 colour components, 8 bits per component.
 
 ## Languages
 
@@ -104,7 +126,11 @@ RFC 5646 has no code for either medieval variety. The IANA language subtag regis
         <language typeOfLanguageCode="Glottolog" languageCode="oldc1251">Medieval Catalan</language>
       </prodStmt>
     </fileCitation>
-    <fileCont>Digitized image of the parchment charter AMSMB 1-1-17. 3611 x 2838 pixels, 300 dpi, RGB.</fileCont>
+    <dataFingerprint type="dataFile">
+      <digitalFingerprintValue>6e4e390a618b6ee159bae0e198f6a56e</digitalFingerprintValue>
+      <algorithmSpecification>MD5</algorithmSpecification>
+    </dataFingerprint>
+    <fileCont>Digitized image of the parchment charter AMSMB 1-1-17. 3611 x 2838 pixels, 300 dpi, colour.</fileCont>
     <fileType>JPEG image (JFIF 1.01)</fileType>
     <format vocab="EU Vocabularies: File Type"
             vocabURI="http://publications.europa.eu/resource/authority/file-type"
@@ -135,6 +161,10 @@ RFC 5646 has no code for either medieval variety. The IANA language subtag regis
         <software>eScriptorium</software>
       </prodStmt>
     </fileCitation>
+    <dataFingerprint type="dataFile">
+      <digitalFingerprintValue>2612eb21421aeb1899d531aa8ee8c54e</digitalFingerprintValue>
+      <algorithmSpecification>MD5</algorithmSpecification>
+    </dataFingerprint>
     <fileCont>Layout and line-level transcription of AMSMB_1-1-17.jpg: regions and lines with polygons, baselines, and semi-diplomatic text.</fileCont>
     <fileType charset="UTF-8">PAGE XML, 2019-07-15 schema (http://schema.primaresearch.org/PAGE/gts/pagecontent/2019-07-15)</fileType>
     <format vocab="EU Vocabularies: File Type"
@@ -153,5 +183,4 @@ RFC 5646 has no code for either medieval variety. The IANA language subtag regis
 ## Open questions
 
 - **For the specialists: which charters are entirely in Medieval Latin?** Their files lose the Medieval Catalan `language` elements, and their `notes` can be removed.
-- **One `fileDscr` per file or per kind of file?** The examples use one per file (200 in all), which matches Dataverse's model and lets each transcription point to its own image in task 3.
-- **Checksums:** fetch the MD5s from the Dataverse API for `dataFingerprint`?
+- **One `fileDscr` per file or per kind of file?** The examples use one per file (6 for the sample), which matches Dataverse's model and lets each transcription point to its own image in task 3.

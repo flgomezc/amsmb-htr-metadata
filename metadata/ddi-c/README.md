@@ -130,4 +130,5 @@ Validate each output against the 2.6 XSD. The XSD imports `xml.xsd`, `ddi-xhtml1
 - `02_file_description.md`: task 2 working notes, with the decisions and an example `fileDscr` for an image and a transcription.
 - `20261203_dataverse-export_original_ddi-codebook_v2_5.xml`: the original DDI-Codebook 2.5 export from BSC Dataverse, downloaded on 2026-12-03. Don't edit it.
 - `20261203_dataverse-export_beauty_ddi-codebook_v2_5.xml`: the same export, indented with line breaks so it can be read. Its XML content is identical to the original; only whitespace differs.
+- `dataset.json`: the dataset's record from the Dataverse native API (`GET https://dataverse.bsc.es/api/datasets/:persistentId/?persistentId=perma:BSC/0VB0MC`), fetched on 2026-12-04. It gives the published version (1.1), dates, and each file's ID, size, and MD5 checksum. Don't edit it.
 - Edited versions, added as the tasks progress. Name them after the original, with the task and the target version, for example `20261203_task1-concepts_ddi-codebook_v2_6.xml`.

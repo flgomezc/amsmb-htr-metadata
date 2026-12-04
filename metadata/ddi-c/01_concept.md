@@ -511,6 +511,51 @@ Fill in the "Concepts" list for each variable. Add more items if a variable need
 
   - **Totals:** 13 good matches (76 charters), 4 broader terms (5 charters), 4 uncertain (9 charters), and 8 with no match (10 charters).
   - **No match:** leave the `catgry` without a VID link, with a note that the VID has no term for it.
+- **For the specialists:** the same mapping, grouped by how sure the match is. VID terms are given by their French label, with a Spanish label where the VID has one. All URIs start with `http://www.cei.lmu.de/VID/`.
+
+  **OK** (13 types, 76 charters): please confirm.
+
+  | Count | Type | VID match |
+  | --- | --- | --- |
+  | 29 | Venda | vente (es: venta), `#VID_484` |
+  | 20 | Establiment | concession en emphythéose (es: enfitéusis), `#VID_450` |
+  | 8 | Donació | donation (es: donación), `#VID_425` |
+  | 5 | Testament | testament (es: testamento), `#VID_428` |
+  | 2 | Infeudació | concession en fief (es: infeudación), `#VID_470` |
+  | 2 | Homenatge | serment de fidélité, hommage (es: homenaje), `#VID_474` |
+  | 2 | Dot | dot (es: carta dotal), `#VID_439` |
+  | 2 | Àpoca | quittance (es: carta de pago; ca: àpoca), `#VID_487` |
+  | 2 | Reconeixement | reconnaissance (es: reconocimiento), `#VID_463` |
+  | 1 | Permuta | acte d'échange (es: permuta), `#VID_486` |
+  | 1 | Capítols matrimonials | contrat de mariage (la: capitulatio matrimonii), `#VID_439a` |
+  | 1 | Esponsalici | douaire (ca: exovar), `#VID_441` |
+  | 1 | Institució d'aniversari | fondation d'anniversaire (es: fundación de aniversario), `#VID_437` |
+
+  **In doubt** (8 types, 14 charters): is the match right, or is there a better term?
+
+  | Count | Type | VID match | Doubt |
+  | --- | --- | --- | --- |
+  | 3 | Confirmació | confirmation (es: confirmación), `#VID_51` | In the VID's general section; may mean confirmation by an authority |
+  | 3 | Definició | - | The VID has only renunciation clauses (`#VID_222`, `#VID_223`), not a renunciation act |
+  | 2 | Jurament | serment de fidélité, `#VID_474` | Right only if it is a feudal oath |
+  | 2 | Àpoca dotal | quittance, `#VID_487` | Broader term |
+  | 1 | Donació entre vius | donation, `#VID_425` | Broader term |
+  | 1 | Clàusula testamentària | testament, `#VID_428` | Broader term |
+  | 1 | Reducció de cens | cens (es: censo), `#VID_461a` | Broader term |
+  | 1 | Sentència | notice de plaid (es: sentencia), `#VID_389` | An early-medieval record of a court case |
+
+  **Not found** (8 types, 10 charters): is there a VID term we missed, or another vocabulary to use?
+
+  | Count | Type | VID match |
+  | --- | --- | --- |
+  | 2 | Absolució | - |
+  | 2 | Concòrdia | - |
+  | 1 | Afranquiment | - |
+  | 1 | Comunitat de béns | - |
+  | 1 | Sentència arbitral | - |
+  | 1 | Inventari | - (the VID's *inventaire* is an archival finding aid) |
+  | 1 | Promesa | - |
+  | 1 | Poders | - |
 - **Draft:**
 
   ```xml
