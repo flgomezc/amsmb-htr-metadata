@@ -34,24 +34,26 @@ Every `.html` file in this repository must end with this copyright footer, place
 
 ## Source data: `data/sample/`
 
-This is a 2-document subset of the 100-document AMSMB HTR dataset: medieval notarial charters on parchment, 1208-1499, mainly in Medieval Latin with some Medieval Catalan. The original is on [BSC Dataverse](https://dataverse.bsc.es/dataset.xhtml?persistentId=perma:BSC/0VB0MC) under CC BY-SA 4.0. `Datasheet.pdf` documents the full dataset, including transcription conventions and vocabularies.
+This is a 3-document subset of the 100-document AMSMB HTR dataset, one document per split, kept small enough to read the files by hand. The dataset contains medieval notarial charters on parchment, 1208-1499, mainly in Medieval Latin with some Medieval Catalan. The original is on [BSC Dataverse](https://dataverse.bsc.es/dataset.xhtml?persistentId=perma:BSC/0VB0MC) under CC BY-SA 4.0. `Datasheet.pdf` documents the full dataset, including transcription conventions and vocabularies.
 
 Each document is identified by its `reference`, which links these files:
 
 | File | Coverage | Contents |
 | --- | --- | --- |
-| `data/{train,test}/<reference>.jpg` | Subset only (2 documents) | Page image |
-| `data/{train,test}/<reference>.xml` | Subset only (2 documents) | PageXML (2019-07-15 schema) exported from eScriptorium; `Page/@imageFilename` names the image in the same directory |
-| `metadata.csv` | Full dataset (100 rows) | `reference, split, date, archive, signature, scrivener/notary, type, material, folder` |
-| `amsmb_metadata_with_summaries.json` | Subset only (2 records) | The CSV fields plus a Catalan `summary`. Prepared for publication on Dataverse; not part of V1 |
+| `data/{train,validation,test}/<reference>.jpg` | Subset (3 documents) | Page image |
+| `data/{train,validation,test}/<reference>.xml` | Subset (3 documents) | PageXML (2019-07-15 schema) exported from eScriptorium; `Page/@imageFilename` names the image in the same directory |
+| `metadata.csv` | Subset (3 rows) | `reference, split, date, archive, signature, scrivener/notary, type, material, folder` |
+| `amsmb_metadata_with_summaries.json` | Subset (3 records) | The CSV fields plus a Catalan `summary`. Prepared for publication on Dataverse; not part of V1 |
 
-The subset contains `AMSMB_1-1-17` (train) and `AMSMB_1-3-100` (test). There is no `data/validation/` directory, although `metadata.csv` has 20 validation rows.
+The subset contains `AMSMB_1-1-17` (train), `AMSMB_1-62-39` (validation), and `AMSMB_1-3-100` (test).
+
+The full 100-row `metadata.csv` is in the published dataset on Dataverse, and in this repository's history: `git show aed80bf:data/sample/metadata.csv`. Use it for counts across the whole dataset, such as charters per split or values per variable.
 
 ## Local Data pitfalls
 
-- **Most CSV rows have no local files.** 98 of the 100 rows refer to documents that aren't in this repository, so filter to the subset before joining against `data/`.
+- **Local counts are not dataset counts.** The local `metadata.csv` has only the 3 sample rows. Counts across the dataset need the full CSV (see above).
 - **The hand field has two names.** It is `scrivener/notary` in the CSV and `hand` in the JSON.
-- **Don't derive `reference` from `signature`.** `AMSMB_1-1-17` has signature `1-1-7` in both the CSV and JSON, while the datasheet and filename use `1-1-17`. It is the only such mismatch in the CSV, so it looks like an error in the source. Use `reference` as the key, and don't silently correct the value.
+- **Don't derive `reference` from `signature`.** `AMSMB_1-1-17` has signature `1-1-7` in both the CSV and JSON, while the datasheet and filename use `1-1-17`. It is the only such mismatch in the full 100-row CSV, so it looks like an error in the source. Use `reference` as the key, and don't silently correct the value.
 - **`date` is a year only.** It is an integer in the JSON and a string when read from the CSV.
 - **`type` and `summary` are in modern Catalan.** The transcriptions are Latin and Ancient Catalan.
 
@@ -61,7 +63,7 @@ The subset contains `AMSMB_1-1-17` (train) and `AMSMB_1-3-100` (test). There is 
   - Regions: `MainZone`, `MarginTextZone`, `DropCapitalZone`, `GraphicZone:Signum`, `GraphicZone:Other`
   - Lines: `DefaultLine`, `InterlinearLine`
 - **Missing types:** `custom` can be absent. 13 of the 24 lines and one region in `AMSMB_1-3-100.xml` have none, so don't assume every element is typed.
-- **Regions without text:** in these two files, only `MainZone` regions contain `TextLine`s, and a page can have several of them. Signum and drop capital regions have only `Coords`.
+- **Regions without text:** in these three files, only `MainZone` regions contain `TextLine`s, and a page can have several of them. Signum and drop capital regions have only `Coords`.
 - **Line geometry:** each `TextLine` has `Coords` (polygon), `Baseline`, and `TextEquiv/Unicode`. IDs look like `eSc_line_*` and `eSc_textblock_*`.
 - **Coordinates:** these are pixels in the JPG, and `Page` gives `imageWidth` and `imageHeight`.
 
